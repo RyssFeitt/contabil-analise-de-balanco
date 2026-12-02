@@ -36,6 +36,13 @@ ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repea
 :root{--gn:#15803D}:root[data-theme=dark]{--gn:#4ADE80}
 .up{color:var(--gn);font-weight:700}.dn{color:var(--rd);font-weight:700}.vd{border-left:6px solid var(--ac)}.vd b{font-size:19px}.vd div{margin-top:4px}
 @media print{#login,nav,.who,.row,#app section#dados{display:none!important}#app section.hide{display:block!important}.bm{max-height:none}}
+:root{--bl:#2563EB}:root[data-theme=dark]{--bl:#60A5FA}
+.kpi b.gn{color:var(--gn)}.kpi b.neg{color:var(--rd)}
+.sc{height:14px;border-radius:99px;background:var(--th);overflow:hidden;margin:8px 0}.sc i{display:block;height:100%;border-radius:99px}
+.sb{display:flex;height:26px;border-radius:10px;overflow:hidden;margin:10px 0}.sb i{display:block;height:100%}
+.lgd{display:flex;gap:12px;flex-wrap:wrap}.lgd span{font-size:13px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ed input{width:92px;padding:6px 8px}.ed input.l{width:78px}.ed td{padding:6px 8px}.ed td.c{text-align:right}
+input[type=range]{width:100%;padding:0}details{margin:14px 0}summary{cursor:pointer;font-weight:800}
 </style></head><body>
 <div id="login"><div class="lg"><h1>📊 Indicador+</h1><p class="sub">Grupo Norte Alimentos S.A.</p><button class="s thm" type="button">🌙 Modo escuro</button>
 <div class="row"><button class="p" id="tc">Sou empresário</button><button class="s" id="ta">Sou contador</button></div>
@@ -43,25 +50,32 @@ ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repea
 <div id="fadm" class="hide"><label for="lu" class="mu">Usuário</label><input type="text" id="lu" autocomplete="username"><label for="lp" class="mu">Senha</label><input type="password" id="lp" autocomplete="current-password"><button class="p" id="lga">Entrar como contador</button></div>
 <div class="msg" id="lm"></div><div class="msg">Empresário: painel, balanço, indicadores e agente de IA. Contador: também lança os números de cada mês.</div></div></div>
 <div id="app" class="hide">
-<header><div class="hw"><div><h1>📊 Indicador+</h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <select id="mes"></select></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="pr" type="button">🖨️ Imprimir</button><button class="s" id="lo">Sair</button></div></div></header>
+<header><div class="hw"><div><h1>📊 Indicador+</h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <button class="s" id="mp" type="button" aria-label="Mês anterior">◀</button> <select id="mes"></select> <button class="s" id="mn" type="button" aria-label="Próximo mês">▶</button></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="pr" type="button">🖨️ Imprimir</button><button class="s" id="lo">Sair</button></div></div></header>
 <nav id="nav"></nav>
 <main>
 <section id="visao"><div class="box vd" id="vd"></div><div class="kpis" id="kp"></div>
 <div class="box"><h3>Faturamento cresceu, lucro não acompanhou</h3><div class="mu">Índice com <span class="b0"></span> = 100. Mostra para onde o dinheiro está indo.</div><div id="ch"></div></div>
+<div class="box"><h3>Onde está o dinheiro da empresa</h3><div class="mu">Composição do ativo no mês selecionado.</div><div id="cp"></div></div>
+<div class="box"><h3>Nota de saúde financeira</h3><div id="hs"></div></div>
 <div class="box rv"><b>🤖 Alertas do agente</b><ul id="al"></ul></div>
 <div class="box"><b>💡 Decisões para o dia a dia</b><ul id="pl"></ul></div></section>
 <section id="demo" class="hide"><div class="row"><button class="p" id="mbp">Balanço Patrimonial</button><button class="s" id="mdr">DRE</button></div>
 <div class="tw"><table><thead><tr><th>Conta (R$ mil)</th><th>Valor</th><th>AV</th><th>AH vs <span class="b0"></span></th><th>AH vs mês anterior</th></tr></thead><tbody id="dt"></tbody></table></div>
 <div class="msg">AV (análise vertical): peso de cada conta no total do Ativo (balanço) ou na Receita (DRE). AH (análise horizontal): quanto a conta cresceu ou caiu em relação ao período de comparação.</div></section>
-<section id="ind" class="hide"><div id="ig"></div></section>
+<section id="ind" class="hide"><div class="row"><span class="mu">🟢 dentro do esperado · 🟡 pede atenção · 🔴 crítico</span><button class="g" id="csv" type="button">⬇️ Baixar indicadores (CSV)</button></div><div id="ig"></div></section>
+<section id="sim" class="hide"><div class="box"><h3>🎛️ Simulador: e se os prazos melhorassem?</h3><div class="mu">O caixa liberado é usado para quitar empréstimos de curto prazo. Mova os controles e veja o efeito.</div>
+<label class="mu">Receber <b id="v1">0</b> dias mais cedo</label><input type="range" id="s1" min="0" max="30" value="0">
+<label class="mu">Girar o estoque <b id="v2">0</b> dias mais rápido</label><input type="range" id="s2" min="0" max="30" value="0">
+<label class="mu">Pagar fornecedores <b id="v3">0</b> dias mais tarde</label><input type="range" id="s3" min="0" max="15" value="0"></div><div class="kpis" id="sr"></div></section>
 <section id="ia" class="hide"><div class="box"><b>💬 Pergunte ao agente</b><div class="bm" id="bm"></div>
 <div class="row"><input type="text" id="bi" placeholder="Ex.: o que é liquidez seca?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
 <div class="row"><button class="g" data-q="Por que o lucro não acompanha as vendas?">Por que o lucro não acompanha?</button><button class="g" data-q="O que fazer?">O que fazer?</button><button class="g" data-q="Quais são os alertas?">Alertas</button><button class="g" id="be">Explicar todos os indicadores</button></div></div></section>
-<section id="dados" class="hide"><div class="box"><h3>📝 Lançar ou corrigir mês</h3><div class="mu">Valores em R$ mil. O patrimônio líquido acumula o lucro e os empréstimos de curto prazo fecham o balanço automaticamente.</div><div class="f" id="df"></div>
-<div class="row"><button class="p" id="fadd">Lançar novo mês</button><button class="s" id="fld">Carregar mês selecionado</button><button class="s" id="fupd">Atualizar mês selecionado</button><button class="s" id="frm">Remover último mês</button></div></div>
-<div class="box"><h3>📥 Usar os números do grupo</h3><div class="mu">Cole uma linha por mês: Mês;Receita;CMV;Despesas operacionais;Despesas financeiras;Caixa;Contas a receber;Estoques;Fornecedores (separados por ponto e vírgula ou tab).</div><textarea id="imp" rows="5" style="width:100%;font:inherit;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:10px"></textarea><div class="row"><button class="p" id="fimp">Substituir todos os dados</button><button class="s" id="frs">Restaurar dados de exemplo</button></div></div>
-<div class="box"><h3>⚙️ Premissas fixas do balanço</h3><div class="mu">Valores em R$ mil, iguais em todos os meses.</div><div class="f" id="fx"></div><div class="row"><button class="p" id="fxs">Salvar premissas</button></div></div>
-<div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
+<section id="dados" class="hide"><div class="box"><h3>📝 Lançamentos mensais</h3><div class="mu">Edite direto na tabela (R$ mil). Use 🗑️ para excluir um mês e “+ Adicionar mês” para incluir o próximo. Nada vale até clicar em Salvar. Lucro e empréstimos de curto prazo são calculados sozinhos.</div>
+<div class="tw ed"><table><thead><tr><th>Mês</th><th>Receita</th><th>CMV</th><th>Desp. oper.</th><th>Desp. fin.</th><th>Caixa</th><th>A receber</th><th>Estoques</th><th>Fornec.</th><th>Lucro</th><th>Empr. CP</th><th></th></tr></thead><tbody id="eb"></tbody></table></div>
+<div class="row"><button class="g" id="ea" type="button">+ Adicionar mês</button><button class="p" id="es" type="button">💾 Salvar alterações</button><button class="s" id="ex" type="button">Descartar alterações</button><span class="msg" id="dirty"></span></div></div>
+<details class="box"><summary>📥 Colar os números do grupo</summary><div class="mu">Uma linha por mês: Mês;Receita;CMV;Desp. operacionais;Desp. financeiras;Caixa;A receber;Estoques;Fornecedores (separados por ponto e vírgula ou tab). Os dados vão para a tabela acima, para você revisar antes de salvar.</div><textarea id="imp" rows="5" style="width:100%;font:inherit;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:10px"></textarea><div class="row"><button class="p" id="fimp" type="button">Carregar na tabela</button></div></details>
+<details class="box"><summary>⚙️ Premissas fixas do balanço</summary><div class="mu">Valores em R$ mil, iguais em todos os meses.</div><div class="f" id="fx"></div><div class="row"><button class="p" id="fxs" type="button">Salvar premissas</button></div></details>
+<div class="row"><button class="s" id="frs" type="button">Restaurar dados de exemplo</button></div><div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
 <div class="msg">Valores em R$ mil. Dados fictícios de exemplo do Grupo Norte Alimentos, criados para demonstrar o painel.</div>
 </main></div>
 <script>
@@ -127,9 +141,18 @@ function chart(ser,lab){const w=640,h=200,p=28,all=ser.flatMap(s=>s.v),mn=Math.m
 return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Gráfico de índices por mês" style="width:100%;height:auto">'+ser.map(s=>'<polyline fill="none" stroke="'+s.c+'" stroke-width="3" points="'+s.v.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")+'"/>').join("")+lab.map((l,i)=>i%2?"":'<text x="'+X(i).toFixed(1)+'" y="'+(h-6)+'" text-anchor="middle" font-size="11" fill="var(--mu)">'+esc(l)+'</text>').join("")+'</svg><div class="mu">'+ser.map(s=>'<span style="color:'+s.c+'">● '+s.n+'</span>').join(" &nbsp; ")+'</div>'}
 const spark=k=>{const v=E.map(x=>x[k]),mn=Math.min(...v),mx=Math.max(...v);return '<svg viewBox="0 0 100 32" style="width:100%;height:36px" aria-hidden="true"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="'+v.map((y,i)=>(i*100/(v.length-1)).toFixed(1)+","+(28-(y-mn)/((mx-mn)||1)*24).toFixed(1)).join(" ")+'"/></svg>'};
 /* telas */
-function drawVisao(){drawVd();const d=E[I],b=E[0],g=k=>sp(d[k]/b[k]-1)+" vs "+b.l;$("kp").textContent="";
-[["Receita líquida",mil(d.R),"R",g("R")],["Lucro líquido",mil(d.LL),"LL",b.LL>0?g("LL"):"era "+mil(b.LL)],["Margem líquida",pc(d.ML),"ML","era "+pc(b.ML)],["Liquidez corrente",n2(d.LC),"LC","era "+n2(b.LC)],["Ciclo financeiro",dd(d.CF),"CF","era "+dd(b.CF)],["Endividamento",pc(d.END),"END","era "+pc(b.END)]].forEach(([l,v,k,t])=>{const c=el("div","card kpi"),m=I?cmp(k,I,I-1):0;c.append(el("b",0,v),el("span",0,l),el("div","mu",t),el("div",m>0?"up":m<0?"dn":"mu",I?(m>0?"▲ melhorou":m<0?"▼ piorou":"● estável")+" vs "+E[I-1].l:""));$("kp").append(c)});
-const ix=k=>E.map(x=>x[k]/b[k]*100),ser=[{n:"Receita",v:ix("R"),c:"var(--ac)"},{n:"Contas a receber + estoques",v:E.map(x=>(x.AR+x.EST)/(b.AR+b.EST)*100),c:"var(--yl)"}];if(b.LL>0)ser.push({n:"Lucro líquido",v:ix("LL"),c:"var(--rd)"});
+const SC=i=>Math.round(IND.reduce((a,x)=>a+[100,50,0][x[4](E[i][x[0]])],0)/IND.length);
+function drawEx(){const d=E[I],b=E[0],seg=[["Caixa",d.CX,"#16A34A"],["Contas a receber",d.AR,"#F59E0B"],["Estoques",d.EST,"#EA580C"],["Outros circulantes",d.OAC,"#94A3B8"],["Realizável LP + imobilizado",d.RLP+d.IMO,"#2563EB"]];
+$("cp").innerHTML='<div class="sb" role="img" aria-label="Composição do ativo">'+seg.map(x=>'<i style="width:'+(x[1]/d.AT*100).toFixed(1)+'%;background:'+x[2]+'"></i>').join("")+'</div><div class="lgd">'+seg.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+" "+pc(x[1]/d.AT)+" ("+mil(x[1])+")</span>").join("")+'</div><div class="mu">Dinheiro parado em contas a receber + estoques: <b>'+pc((d.AR+d.EST)/d.AT)+'</b> do ativo (em '+esc(b.l)+' era '+pc((b.AR+b.EST)/b.AT)+').</div>';
+const s=SC(I),p=I?SC(I-1):null,col=s>=70?"var(--gn)":s>=40?"var(--yl)":"var(--rd)";
+$("hs").innerHTML='<b style="font-size:26px;color:'+col+'">'+s+' / 100</b> '+(p===null?"":s>p?'<span class="up">▲ +'+(s-p):s<p?'<span class="dn">▼ '+(s-p):'<span class="mu">● 0')+(p===null?"":" vs "+esc(E[I-1].l)+"</span>")+'<div class="sc"><i style="width:'+s+'%;background:'+col+'"></i></div><div class="mu">Média dos 14 indicadores: cada um vale 100 (ok), 50 (atenção) ou 0 (crítico).</div>'+chart([{n:"Nota de saúde",v:E.map((x,i)=>SC(i)),c:"var(--ac)"}],E.map(x=>x.l))}
+function drawSim(){const d=E[I],a=+$("s1").value,e=+$("s2").value,f=+$("s3").value;$("v1").textContent=a;$("v2").textContent=e;$("v3").textContent=f;
+const ra=d.R*a/30,re=d.CMV*e/30,rf=d.CMV*f/30,tot=ra+re+rf,k=tot>0?Math.min(1,Math.max(0,d.ECP)/tot):0,T=tot*k,pc2=d.PC-(ra+re)*k,lc=(d.AC-(ra+re)*k)/pc2,cf=d.CF-(a+e+f)*k,ec=T*FX.jr,ll=d.LL+ec;$("sr").textContent="";
+[["Caixa liberado",mil(T),"usado para quitar empréstimos"],["Empréstimos de curto prazo",mil(d.ECP-T),"eram "+mil(d.ECP)],["Economia de juros",mil(ec)+" por mês","≈ "+mil(ec*12)+" por ano"],["Lucro líquido do mês",mil(ll),"era "+mil(d.LL)+" · margem "+pc(ll/d.R)],["Liquidez corrente",n2(lc),"era "+n2(d.LC)],["Ciclo financeiro",dd(cf),"era "+dd(d.CF)]].forEach(([l,v,t])=>{const c=el("div","card kpi");c.append(el("b",l==="Economia de juros"||l==="Lucro líquido do mês"?"gn":0,v),el("span",0,l),el("div","mu",t));$("sr").append(c)})}
+
+function drawVisao(){drawVd();drawEx();const d=E[I],b=E[0],g=k=>sp(d[k]/b[k]-1)+" vs "+b.l;$("kp").textContent="";
+[["Receita líquida",mil(d.R),"R",g("R")],["Lucro líquido",mil(d.LL),"LL",b.LL>0?g("LL"):"era "+mil(b.LL)],["Margem líquida",pc(d.ML),"ML","era "+pc(b.ML)],["Liquidez corrente",n2(d.LC),"LC","era "+n2(b.LC)],["Ciclo financeiro",dd(d.CF),"CF","era "+dd(b.CF)],["Endividamento",pc(d.END),"END","era "+pc(b.END)]].forEach(([l,v,k,t])=>{const c=el("div","card kpi"),m=I?cmp(k,I,I-1):0;c.append(el("b",k==="LL"||k==="ML"?(d[k]>=0?"gn":"neg"):0,v),el("span",0,l),el("div","mu",t),el("div",m>0?"up":m<0?"dn":"mu",I?(m>0?"▲ melhorou":m<0?"▼ piorou":"● estável")+" vs "+E[I-1].l:""));$("kp").append(c)});
+const ix=k=>E.map(x=>x[k]/b[k]*100),ser=[{n:"Receita",v:ix("R"),c:"var(--bl)"},{n:"Contas a receber + estoques",v:E.map(x=>(x.AR+x.EST)/(b.AR+b.EST)*100),c:"var(--yl)"}];if(b.LL>0)ser.push({n:"Lucro líquido",v:ix("LL"),c:"var(--gn)"});
 $("ch").innerHTML=chart(ser,E.map(x=>x.l));
 const a=IND.map(x=>[x,x[4](d[x[0]])]).filter(([,s])=>s>0).sort((p,q)=>q[1]-p[1]).slice(0,5);$("al").textContent="";
 if(!a.length)$("al").append(el("li",0,"Nenhum alerta neste mês."));a.forEach(([x,s])=>$("al").append(el("li",0,SI[s]+" "+x[1]+": "+x[2](d[x[0]])+" ("+SN[s]+"). Era "+x[2](b[x[0]])+" em "+b.l+".")));
@@ -160,32 +183,37 @@ const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas
 const ms=t=>{$("fm").textContent=t},pack=()=>({meses:D.map(r=>({l:r.l,R:r.R,CMV:r.CMV,OP:r.OP,FIN:r.FIN,CX:r.CX,AR:r.AR,EST:r.EST,FOR:r.FOR})),fx:Object.fromEntries(FXL.map(([k])=>[k,FX[k]]))});
 let SY="",busy=0;const stat=t=>{const s=$("sy");if(s)s.textContent=t||(SY==="ok"?"☁️ Dados sincronizados: empresário e contador veem os mesmos números em qualquer aparelho.":"⚠️ Não consegui sincronizar. Os dados ficaram salvos só neste navegador. Confira se o Redis está conectado ao projeto no Vercel.")};
 async function push(){if(!me||me.r!=="adm")return;busy=1;stat("⏳ Enviando…");try{const r=await fetch("/api/dados",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+me.t},body:JSON.stringify(pack())});if(r.status===401){$("lo").click();$("lm").textContent="Sessão expirada. Entre novamente.";return}if(!r.ok)throw 0;SY="ok"}catch(e){SY="off"}finally{busy=0}stat()}
-async function pull(){if(busy)return;try{const r=await fetch("/api/dados",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();SY="ok";const d=j.d;if(d&&valid(d.meses)&&JSON.stringify(pack())!==JSON.stringify(d)){const end=I>=D.length-1;D=d.meses;Object.assign(FX,d.fx||{});if(end||I>=D.length)I=D.length-1;save();refresh()}}catch(e){SY="off"}stat()}
-function fill(src){const r=src||D[D.length-1],df=$("df");df.textContent="";const l=el("div");l.append(el("label","mu","Mês (ex.: Dez/26)"));const i=document.createElement("input");i.id="f_l";i.type="text";i.maxLength=12;i.value=src?src.l:"";l.append(i);df.append(l);
-F.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="f_"+k;x.type="number";x.min="0";x.step="any";x.value=r[k];w.append(x);df.append(w)});
-const fx=$("fx");fx.textContent="";FXL.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="x_"+k;x.type="number";x.step="any";x.value=FX[k];w.append(x);fx.append(w)})}
-function rowIn(){const r={l:$("f_l").value.trim().slice(0,12)};if(!r.l){ms("Informe o mês, ex.: Dez/26.");return null}
-for(const[k,n]of F){const v=parseFloat(String($("f_"+k).value).replace(",","."));if(!(v>=0)||((k==="R"||k==="CMV")&&!(v>0))){ms("Confira o campo: "+n+".");return null}r[k]=v}return r}
-async function commit(A,msg,n){const w=chk(A,n);if(w.length&&!confirm("Atenção: "+w.join("; ")+".\n\nSalvar mesmo assim?"))return;D=A;I=n;save();fill();refresh();ms(msg);await push()}
-$("fadd").onclick=()=>{const r=rowIn();if(r)commit([...D,r],"Mês lançado. Indicadores recalculados.",D.length)};
-$("fld").onclick=()=>{fill(D[I]);ms("Dados de "+D[I].l+" carregados no formulário.")};
-$("fupd").onclick=()=>{const r=rowIn();if(!r)return;const A=D.slice();A[I]=r;commit(A,"Mês atualizado.",I)};
-$("frm").onclick=()=>{if(D.length>2){D=D.slice(0,-1);I=D.length-1;save();fill();refresh();ms("Último mês removido.");push()}};
+async function pull(){if(busy)return;try{const r=await fetch("/api/dados",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();SY="ok";const d=j.d;if(d&&valid(d.meses)&&JSON.stringify(pack())!==JSON.stringify(d)){const end=I>=D.length-1;D=d.meses;Object.assign(FX,d.fx||{});if(end||I>=D.length)I=D.length-1;save();refresh();if(!$("dirty").textContent)loadW()}}catch(e){SY="off"}stat()}
+let W=[],CE=[];const MN=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const dirty=v=>{$("dirty").textContent=v?"● alterações não salvas":""};
+const nextL=l=>{const m=/^([A-Za-zç]{3})\/(\d{2})$/.exec(l||""),i=m?MN.indexOf(m[1]):-1;return i<0?"Mês "+(W.length+1):MN[(i+1)%12]+"/"+String((+m[2]+(i===11?1:0))%100).padStart(2,"0")};
+function loadW(){W=D.map(r=>({...r}));drawEd();dirty(0)}
+function calcs(){const e=calc(W);W.forEach((r,i)=>{const x=e[i],[a,b,c]=CE[i],w=chk(W,i),f=v=>isFinite(v)?Math.round(v).toLocaleString("pt-BR"):"—";a.textContent=f(x.LL);a.className="c "+(x.LL>=0?"up":"dn");b.textContent=f(x.ECP);c.textContent=w.length?"⚠️":"";c.title=w.join("; ")})}
+function drawEd(){const b=$("eb");b.textContent="";CE=[];W.forEach((r,i)=>{const tr=el("tr"),t0=el("td"),li=document.createElement("input");li.className="l";li.type="text";li.maxLength=12;li.value=r.l;li.setAttribute("aria-label","Nome do mês");li.oninput=()=>{r.l=li.value;dirty(1)};t0.append(li);tr.append(t0);
+F.forEach(([k,n])=>{const x=document.createElement("input");x.type="number";x.min="0";x.step="any";x.value=r[k];x.setAttribute("aria-label",n+" de "+r.l);x.oninput=()=>{r[k]=parseFloat(x.value);dirty(1);calcs()};const td=el("td");td.append(x);tr.append(td)});
+const a=el("td","c"),c=el("td","c"),act=el("td"),wn=el("span"),del=el("button","s","🗑️");del.type="button";del.setAttribute("aria-label","Excluir "+r.l);wn.style.marginRight="6px";
+del.onclick=()=>{if(W.length<=2){ms("Mantenha pelo menos 2 meses para poder comparar.");return}W.splice(i,1);dirty(1);drawEd();ms("")};act.append(wn,del);tr.append(a,c,act);CE[i]=[a,c,wn];b.append(tr)});calcs()}
+$("ea").onclick=()=>{const l=W[W.length-1];W.push({...l,l:nextL(l.l)});dirty(1);drawEd();ms("Mês adicionado com os valores do anterior. Ajuste os números e salve.")};
+$("ex").onclick=()=>{loadW();ms("Alterações descartadas.")};
+$("es").onclick=async()=>{for(const r of W){if(!String(r.l).trim()){ms("Todo mês precisa de um nome, ex.: Dez/26.");return}for(const[k,n]of F)if(!(r[k]>=0)||((k==="R"||k==="CMV")&&!(r[k]>0))){ms("Confira "+n+" de "+r.l+".");return}}
+const w=[];W.forEach((r,i)=>chk(W,i).forEach(t=>w.push(r.l+": "+t)));if(w.length&&!confirm("Atenção:\n"+w.join("\n")+"\n\nSalvar mesmo assim?"))return;
+const old=D.length;D=W.map(r=>({...r,l:String(r.l).trim()}));I=D.length>old?D.length-1:Math.min(I,D.length-1);save();refresh();loadW();ms("Alterações salvas. Indicadores recalculados.");await push()};
 $("fimp").onclick=()=>{const n=t=>{t=String(t).trim();return parseFloat(t.includes(",")?t.replace(/\./g,"").replace(",","."):t)},A=[];
 $("imp").value.split(/\n/).forEach(ln=>{const c=ln.split(/[;\t]/).map(t=>t.trim());if(c.length<9)return;const v=c.slice(1,9).map(n);if(v.some(x=>isNaN(x)||x<0))return;A.push({l:c[0].slice(0,12),R:v[0],CMV:v[1],OP:v[2],FIN:v[3],CX:v[4],AR:v[5],EST:v[6],FOR:v[7]})});
-if(!valid(A)){ms("Não consegui ler. Use 9 colunas por linha, pelo menos 2 meses, receita e CMV maiores que zero.");return}commit(A,A.length+" meses importados.",A.length-1)};
+if(!valid(A)){ms("Não consegui ler. Use 9 colunas por linha, pelo menos 2 meses, receita e CMV maiores que zero.");return}W=A;drawEd();dirty(1);ms(A.length+" meses carregados na tabela. Revise e clique em Salvar alterações.")};
+function fill(){const fx=$("fx");fx.textContent="";FXL.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="x_"+k;x.type="number";x.step="any";x.value=FX[k];w.append(x);fx.append(w)})}
 $("fxs").onclick=()=>{const o={};for(const[k]of FXL){const v=parseFloat(String($("x_"+k).value).replace(",","."));if(isNaN(v)){ms("Confira as premissas.");return}o[k]=v}const old={...FX};Object.assign(FX,o);const w=chk(D,D.length-1);if(w.length&&!confirm("Atenção: "+w.join("; ")+".\n\nSalvar mesmo assim?")){Object.assign(FX,old);return}save();refresh();ms("Premissas salvas.");push()};
-$("frs").onclick=()=>{if(!confirm("Voltar aos dados de exemplo?"))return;Object.assign(FX,FX0);D=gen();I=D.length-1;save();fill();refresh();ms("Dados de exemplo restaurados.");push()};
-function refresh(){E=calc(D);if(I>=D.length)I=D.length-1;const m=$("mes");m.textContent="";D.forEach((r,i)=>m.add(new Option(r.l,i)));m.value=I;document.querySelectorAll(".b0").forEach(s=>s.textContent=D[0].l);drawVisao();drawDemo();drawInd();drawChat()}
+$("frs").onclick=()=>{if(!confirm("Voltar aos dados de exemplo?"))return;Object.assign(FX,FX0);D=gen();I=D.length-1;save();fill();refresh();loadW();ms("Dados de exemplo restaurados.");push()};
+function refresh(){E=calc(D);if(I>=D.length)I=D.length-1;const m=$("mes");m.textContent="";D.forEach((r,i)=>m.add(new Option(r.l,i)));m.value=I;document.querySelectorAll(".b0").forEach(s=>s.textContent=D[0].l);drawVisao();drawDemo();drawInd();drawSim();drawChat()}
 $("mes").onchange=e=>{I=+e.target.value;refresh()};
 /* navegação, tema e login */
-const ALL=[["visao","🏠 Visão geral"],["demo","📑 Balanço e DRE"],["ind","📊 Indicadores"],["ia","🤖 Agente de IA"],["dados","📝 Lançar mês"]],ROLE={emp:["visao","demo","ind","ia"],adm:["visao","demo","ind","ia","dados"]};
+const ALL=[["visao","🏠 Visão geral"],["demo","📑 Balanço e DRE"],["ind","📊 Indicadores"],["sim","🎛️ Simulador"],["ia","🤖 Agente de IA"],["dados","📝 Lançar mês"]],ROLE={emp:["visao","demo","ind","sim","ia"],adm:["visao","demo","ind","sim","ia","dados"]};
 function show(id){if(!me||!ROLE[me.r].includes(id))id="visao";ALL.forEach(([k])=>$(k).classList.toggle("hide",k!==id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id===id))}
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("indicadorPlus.theme",t)}catch(e){}document.querySelectorAll(".thm").forEach(b=>b.textContent=t==="dark"?"☀️ Modo claro":"🌙 Modo escuro")}
 document.querySelectorAll(".thm").forEach(b=>b.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 const SK="indicadorPlus.sess",ses=v=>{try{v?sessionStorage.setItem(SK,JSON.stringify(v)):sessionStorage.removeItem(SK)}catch(e){}};
 function enter(u){me=u;ses(u);document.body.dataset.role=u.r;$("login").classList.add("hide");$("app").classList.remove("hide");$("whot").textContent=u.r==="adm"?"Contador":u.n;
-const nv=$("nav");nv.textContent="";ALL.filter(([k])=>ROLE[u.r].includes(k)).forEach(([id,t])=>{const b=el("button",0,t);b.dataset.id=id;b.onclick=()=>show(id);nv.append(b)});fill();refresh();show("visao");scrollTo(0,0);pull()}
+const nv=$("nav");nv.textContent="";ALL.filter(([k])=>ROLE[u.r].includes(k)).forEach(([id,t])=>{const b=el("button",0,t);b.dataset.id=id;b.onclick=()=>show(id);nv.append(b)});fill();refresh();loadW();show("visao");scrollTo(0,0);pull()}
 function pickTab(c){$("fcli").classList.toggle("hide",!c);$("fadm").classList.toggle("hide",c);$("tc").className=c?"p":"s";$("ta").className=c?"s":"p";$("lm").textContent=""}
 $("tc").onclick=()=>pickTab(true);$("ta").onclick=()=>pickTab(false);
 $("lgc").onclick=()=>{const n=$("ln").value.trim();if(n.length<2){$("lm").textContent="Informe o seu nome.";return}try{localStorage.setItem("indicadorPlus.nome",n)}catch(e){}enter({r:"emp",n})};
@@ -197,5 +225,7 @@ catch(e){$("lm").textContent="Sem conexão com o servidor de login."}b.disabled=
 $("lo").onclick=()=>{ses(null);me=null;$("app").classList.add("hide");$("login").classList.remove("hide");$("lp").value="";document.body.removeAttribute("data-role")};
 try{$("ln").value=localStorage.getItem("indicadorPlus.nome")||""}catch(e){}
 try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&ROLE[s.r]){if(s.r==="adm")fetch("/api/auth",{headers:{Authorization:"Bearer "+s.t}}).then(r=>{if(r.ok)enter(s);else ses(null)}).catch(()=>ses(null));else enter(s)}}catch(e){}
-$("pr").onclick=()=>print();setInterval(()=>{if(me&&!document.hidden)pull()},20000);
+$("pr").onclick=()=>print();
+$("mp").onclick=()=>{if(I>0){I--;refresh()}};$("mn").onclick=()=>{if(I<D.length-1){I++;refresh()}};["s1","s2","s3"].forEach(i=>$(i).oninput=drawSim);
+$("csv").onclick=()=>{const t="\ufeff"+[["Mês",...IND.map(x=>x[1])],...E.map(e=>[e.l,...IND.map(x=>String(e[x[0]]).replace(".",","))])].map(r=>r.join(";")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="indicadores.csv";document.body.append(a);a.click();a.remove()};setInterval(()=>{if(me&&!document.hidden)pull()},20000);
 </script></body></html>
