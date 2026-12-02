@@ -33,6 +33,9 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);font-s
 #login{min-height:100vh;padding:16px}.lg{max-width:420px;margin:7vh auto 0;padding:24px;background:var(--sf);border:1px solid var(--bd);border-radius:20px}
 .lg input{width:100%;margin:6px 0}.lg button.p{width:100%;margin-top:8px}.lg .row button{flex:1}
 ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.f input{width:100%}
+:root{--gn:#15803D}:root[data-theme=dark]{--gn:#4ADE80}
+.up{color:var(--gn);font-weight:700}.dn{color:var(--rd);font-weight:700}.vd{border-left:6px solid var(--ac)}.vd b{font-size:19px}.vd div{margin-top:4px}
+@media print{#login,nav,.who,.row,#app section#dados{display:none!important}#app section.hide{display:block!important}.bm{max-height:none}}
 </style></head><body>
 <div id="login"><div class="lg"><h1>📊 Indicador+</h1><p class="sub">Grupo Norte Alimentos S.A.</p><button class="s thm" type="button">🌙 Modo escuro</button>
 <div class="row"><button class="p" id="tc">Sou empresário</button><button class="s" id="ta">Sou contador</button></div>
@@ -40,10 +43,10 @@ ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repea
 <div id="fadm" class="hide"><label for="lu" class="mu">Usuário</label><input type="text" id="lu" autocomplete="username"><label for="lp" class="mu">Senha</label><input type="password" id="lp" autocomplete="current-password"><button class="p" id="lga">Entrar como contador</button></div>
 <div class="msg" id="lm"></div><div class="msg">Empresário: painel, balanço, indicadores e agente de IA. Contador: também lança os números de cada mês.</div></div></div>
 <div id="app" class="hide">
-<header><div class="hw"><div><h1>📊 Indicador+</h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <select id="mes"></select></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="lo">Sair</button></div></div></header>
+<header><div class="hw"><div><h1>📊 Indicador+</h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <select id="mes"></select></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="pr" type="button">🖨️ Imprimir</button><button class="s" id="lo">Sair</button></div></div></header>
 <nav id="nav"></nav>
 <main>
-<section id="visao"><div class="kpis" id="kp"></div>
+<section id="visao"><div class="box vd" id="vd"></div><div class="kpis" id="kp"></div>
 <div class="box"><h3>Faturamento cresceu, lucro não acompanhou</h3><div class="mu">Índice com <span class="b0"></span> = 100. Mostra para onde o dinheiro está indo.</div><div id="ch"></div></div>
 <div class="box rv"><b>🤖 Alertas do agente</b><ul id="al"></ul></div>
 <div class="box"><b>💡 Decisões para o dia a dia</b><ul id="pl"></ul></div></section>
@@ -54,22 +57,25 @@ ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repea
 <section id="ia" class="hide"><div class="box"><b>💬 Pergunte ao agente</b><div class="bm" id="bm"></div>
 <div class="row"><input type="text" id="bi" placeholder="Ex.: o que é liquidez seca?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
 <div class="row"><button class="g" data-q="Por que o lucro não acompanha as vendas?">Por que o lucro não acompanha?</button><button class="g" data-q="O que fazer?">O que fazer?</button><button class="g" data-q="Quais são os alertas?">Alertas</button><button class="g" id="be">Explicar todos os indicadores</button></div></div></section>
-<section id="dados" class="hide"><div class="box"><h3>📝 Lançar novo mês</h3><div class="mu">Valores em R$ mil. O patrimônio líquido acumula o lucro e os empréstimos de curto prazo fecham o balanço automaticamente.</div>
-<div class="f" id="df"></div><div class="row"><button class="p" id="fadd">Lançar mês</button><button class="s" id="frm">Remover último mês</button><button class="s" id="frs">Restaurar dados de exemplo</button></div><div class="msg" id="fm"></div></div></section>
+<section id="dados" class="hide"><div class="box"><h3>📝 Lançar ou corrigir mês</h3><div class="mu">Valores em R$ mil. O patrimônio líquido acumula o lucro e os empréstimos de curto prazo fecham o balanço automaticamente.</div><div class="f" id="df"></div>
+<div class="row"><button class="p" id="fadd">Lançar novo mês</button><button class="s" id="fld">Carregar mês selecionado</button><button class="s" id="fupd">Atualizar mês selecionado</button><button class="s" id="frm">Remover último mês</button></div></div>
+<div class="box"><h3>📥 Usar os números do grupo</h3><div class="mu">Cole uma linha por mês: Mês;Receita;CMV;Despesas operacionais;Despesas financeiras;Caixa;Contas a receber;Estoques;Fornecedores (separados por ponto e vírgula ou tab).</div><textarea id="imp" rows="5" style="width:100%;font:inherit;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:10px"></textarea><div class="row"><button class="p" id="fimp">Substituir todos os dados</button><button class="s" id="frs">Restaurar dados de exemplo</button></div></div>
+<div class="box"><h3>⚙️ Premissas fixas do balanço</h3><div class="mu">Valores em R$ mil, iguais em todos os meses.</div><div class="f" id="fx"></div><div class="row"><button class="p" id="fxs">Salvar premissas</button></div></div>
+<div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
 <div class="msg">Valores em R$ mil. Dados fictícios de exemplo do Grupo Norte Alimentos, criados para demonstrar o painel.</div>
 </main></div>
 <script>
 const LK="indicadorPlus.v1",$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mil=v=>"R$ "+Math.round(v).toLocaleString("pt-BR")+" mil",pc=v=>(v*100).toFixed(1).replace(".",",")+"%",n2=v=>v.toFixed(2).replace(".",","),dd=v=>Math.round(v)+" dias",sp=v=>(v>=0?"+":"")+pc(v);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-const FX={dep:60,oac:250,rlp:300,imo:3800,elp:2500,pl0:4000,irp:.02,obr:.06,jr:.0135};
+const FX={dep:60,oac:250,rlp:300,imo:3800,elp:2500,pl0:4000,irp:.02,obr:.06,jr:.0135},FX0={...FX};
 function calc(o){let pl=FX.pl0;return o.map(r=>{const LB=r.R-r.CMV,EBITDA=LB-r.OP,EBIT=EBITDA-FX.dep,LAIR=EBIT-r.FIN,IR=Math.round(r.R*FX.irp),LL=LAIR-IR;pl+=LL;
 const AC=r.CX+r.AR+r.EST+FX.oac,AT=AC+FX.rlp+FX.imo,OB=Math.round(r.R*FX.obr),ECP=AT-r.FOR-OB-FX.elp-pl,PC=r.FOR+OB+ECP,PMR=r.AR/r.R*30,PME=r.EST/r.CMV*30,PMP=r.FOR/r.CMV*30;
 return{...r,LB,EBITDA,EBIT,LAIR,IR,LL,PL:pl,AC,AT,OB,ECP,PC,DEP:FX.dep,OAC:FX.oac,RLP:FX.rlp,IMO:FX.imo,ELP:FX.elp,LC:AC/PC,LS:(AC-r.EST)/PC,LI:r.CX/PC,LG:(AC+FX.rlp)/(PC+FX.elp),END:(PC+FX.elp)/AT,PMR,PME,PMP,CF:PMR+PME-PMP,MB:LB/r.R,ML:LL/r.R,ME:EBITDA/r.R,ROA:LL/AT,ROE:LL/pl}})}
 function gen(){const L=["Dez/25","Jan/26","Fev/26","Mar/26","Abr/26","Mai/26","Jun/26","Jul/26","Ago/26","Set/26","Out/26","Nov/26"],o=[];let ecp=1230;
 L.forEach((l,m)=>{const R=4200+150*m,CMV=Math.round(R*(1-(.22-.0032*m)));o.push({l,R,CMV,OP:Math.round(R*(.105+.00045*m)),FIN:Math.round(FX.jr*(ecp+FX.elp)),CX:900-50*m,AR:Math.round(R*(28+2.2*m)/30),EST:Math.round(CMV*(30+2.5*m)/30),FOR:Math.round(CMV*(38-.9*m)/30)});ecp=calc(o)[m].ECP});return o}
-let D;try{D=JSON.parse(localStorage.getItem(LK));if(!Array.isArray(D)||D.length<2||!D.every(r=>r&&r.l&&r.R>0&&r.CMV>0))throw 0}catch(e){D=gen()}
-const save=()=>{try{localStorage.setItem(LK,JSON.stringify(D))}catch(e){}};
+const valid=a=>Array.isArray(a)&&a.length>=2&&a.every(r=>r&&r.l&&r.R>0&&r.CMV>0);let D;try{let j=JSON.parse(localStorage.getItem(LK));if(j&&!Array.isArray(j)){Object.assign(FX,j.fx||{});j=j.meses}if(!valid(j))throw 0;D=j}catch(e){D=gen()}
+const save=()=>{try{localStorage.setItem(LK,JSON.stringify({meses:D,fx:FX}))}catch(e){}};
 let E=calc(D),I=D.length-1,DM="bp",me=null,CH=[];
 /* indicadores: [chave, nome, formato, explicação simples, status(0 ok,1 atenção,2 crítico), grupo] */
 const IND=[
@@ -88,6 +94,24 @@ const IND=[
 ["ROA","ROA (retorno sobre o ativo, ao mês)",pc,"Lucro do mês para cada R$ 100 aplicados no total de ativos da empresa.",v=>v<.005?2:v<.01?1:0,"Rentabilidade"],
 ["ROE","ROE (retorno sobre o patrimônio, ao mês)",pc,"Lucro do mês para cada R$ 100 de capital dos sócios.",v=>v<.02?2:v<.04?1:0,"Rentabilidade"]];
 const SN=["dentro do esperado","pede atenção","em nível crítico"],SI=["🟢","🟡","🔴"];
+const DIR={END:-1,PMR:-1,PME:-1,CF:-1},BAD=["CMV","OP","FIN","IR","AR","EST","OB","ECP","PC"];
+const FM={LC:"Ativo circulante ÷ Passivo circulante",LS:"(Ativo circulante − Estoques) ÷ Passivo circulante",LI:"Caixa ÷ Passivo circulante",LG:"(Ativo circulante + Realizável a LP) ÷ (Passivo circulante + Passivo não circulante)",END:"(Passivo circulante + Passivo não circulante) ÷ Ativo total",PMR:"Contas a receber ÷ Receita × 30",PME:"Estoques ÷ CMV × 30",PMP:"Fornecedores ÷ CMV × 30",CF:"PME + PMR − PMP",MB:"Lucro bruto ÷ Receita",ML:"Lucro líquido ÷ Receita",ME:"EBITDA ÷ Receita",ROA:"Lucro líquido ÷ Ativo total",ROE:"Lucro líquido ÷ Patrimônio líquido"};
+/* +1 melhorou, -1 piorou, 0 estável (tolerância de 2%) */
+const cmp=(k,a,b)=>{const x=E[a][k],y=E[b][k];if(Math.abs(x-y)<=Math.max(Math.abs(y)*.02,/^L[CSIG]$/.test(k)?.01:.0005))return 0;return(x>y?1:-1)*(DIR[k]||1)};
+function chk(A,n){const e=calc(A),d=e[n],p=e[n-1],w=[];if(!d)return w;
+if(d.ECP<0)w.push("os empréstimos de curto prazo ficaram negativos, ou seja, o balanço não fecha com esses valores");
+if(d.ML>.25||d.ML<-.15)w.push("a margem líquida de "+pc(d.ML)+" é pouco realista para uma distribuidora");
+if(p&&Math.abs(d.R/p.R-1)>.4)w.push("a receita variou "+sp(d.R/p.R-1)+" em relação ao mês anterior");
+if(d.CMV>=d.R)w.push("o custo das mercadorias é igual ou maior que a receita");return w}
+function drawVd(){const v=$("vd");v.textContent="";const d=E[I],b=E[0];
+if(!I){v.append(el("b",0,"Primeiro mês da série ("+b.l+")"),el("div","mu","Escolha um mês mais recente para ver se a empresa saiu na vantagem em relação ao mês anterior e a "+b.l+"."));return}
+const p=E[I-1],sc=IND.map(x=>[x,cmp(x[0],I,I-1)]),up=sc.filter(s=>s[1]>0),dn=sc.filter(s=>s[1]<0),net=up.length-dn.length,gR=d.R/p.R-1,gL=p.LL>0?d.LL/p.LL-1:0,vt=d.LL<=0||net<=-3?2:net>=3?0:1;let q;
+if(d.LL<=0)q="🔴 Prejuízo no mês: a empresa gastou mais do que ganhou.";else if(p.LL<=0)q="🟢 Voltou a ter lucro.";
+else if(gR>=0)q=gL>=gR?"🟢 Crescimento saudável: lucro "+sp(gL)+" e receita "+sp(gR)+".":gL>=0?"🟡 Cresceu com margem menor: o lucro subiu "+sp(gL)+", menos que a receita ("+sp(gR)+").":"🔴 Vendeu mais e lucrou menos: receita "+sp(gR)+" e lucro "+sp(gL)+".";
+else q=gL>=0?"🟢 Vendeu menos, mas lucrou mais.":"🔴 Vendas e lucro caíram.";
+v.append(el("b",0,"Veredito de "+d.l+": "+["🟢 saiu na vantagem","🟡 resultado misto","🔴 saiu em desvantagem"][vt]),el("div",0,q),el("div","mu","Placar contra "+p.l+": "+up.length+" indicadores melhoraram, "+dn.length+" pioraram e "+(sc.length-up.length-dn.length)+" ficaram estáveis."));
+if(dn.length)v.append(el("div","dn sm","Pioraram: "+dn.map(s=>s[0][1]).join(", ")+"."));if(up.length)v.append(el("div","up sm","Melhoraram: "+up.map(s=>s[0][1]).join(", ")+"."));
+v.append(el("div","mu sm","Desde "+b.l+": receita "+sp(d.R/b.R-1)+", margem líquida de "+pc(b.ML)+" para "+pc(d.ML)+". "+IND.filter(x=>x[4](d[x[0]])===2).length+" indicador(es) em nível crítico agora."))}
 const exp=(x,i)=>{const[k,n,f,t,s]=x,v=E[i][k];return n+": "+f(v)+" ("+SN[s(v)]+").\n"+t+" Em "+E[0].l+" era "+f(E[0][k])+"."};
 function why(i){const d=E[i],b=E[0];if(!i)return "Escolha um mês mais recente para comparar com "+b.l+".";
 return "A receita cresceu "+sp(d.R/b.R-1)+", mas o lucro líquido foi de "+mil(b.LL)+" para "+mil(d.LL)+". Os motivos:\n1) A margem bruta caiu de "+pc(b.MB)+" para "+pc(d.MB)+": a mercadoria está custando mais em relação ao preço de venda.\n2) A despesa financeira foi de "+mil(b.FIN)+" para "+mil(d.FIN)+", porque os empréstimos de curto prazo subiram de "+mil(b.ECP)+" para "+mil(d.ECP)+".\n3) O dinheiro ficou parado: contas a receber + estoques foram de "+mil(b.AR+b.EST)+" para "+mil(d.AR+d.EST)+" ("+pc((d.AR+d.EST)/d.AT)+" do ativo)."}
@@ -103,20 +127,20 @@ function chart(ser,lab){const w=640,h=200,p=28,all=ser.flatMap(s=>s.v),mn=Math.m
 return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Gráfico de índices por mês" style="width:100%;height:auto">'+ser.map(s=>'<polyline fill="none" stroke="'+s.c+'" stroke-width="3" points="'+s.v.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")+'"/>').join("")+lab.map((l,i)=>i%2?"":'<text x="'+X(i).toFixed(1)+'" y="'+(h-6)+'" text-anchor="middle" font-size="11" fill="var(--mu)">'+esc(l)+'</text>').join("")+'</svg><div class="mu">'+ser.map(s=>'<span style="color:'+s.c+'">● '+s.n+'</span>').join(" &nbsp; ")+'</div>'}
 const spark=k=>{const v=E.map(x=>x[k]),mn=Math.min(...v),mx=Math.max(...v);return '<svg viewBox="0 0 100 32" style="width:100%;height:36px" aria-hidden="true"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="'+v.map((y,i)=>(i*100/(v.length-1)).toFixed(1)+","+(28-(y-mn)/((mx-mn)||1)*24).toFixed(1)).join(" ")+'"/></svg>'};
 /* telas */
-function drawVisao(){const d=E[I],b=E[0],g=k=>sp(d[k]/b[k]-1)+" vs "+b.l;$("kp").textContent="";
-[["Receita líquida",mil(d.R),g("R")],["Lucro líquido",mil(d.LL),b.LL>0?g("LL"):""],["Margem líquida",pc(d.ML),"era "+pc(b.ML)],["Liquidez corrente",n2(d.LC),"era "+n2(b.LC)],["Ciclo financeiro",dd(d.CF),"era "+dd(b.CF)],["Endividamento",pc(d.END),"era "+pc(b.END)]].forEach(([l,v,s])=>{const c=el("div","card kpi");c.append(el("b",0,v),el("span",0,l),el("div","mu",s));$("kp").append(c)});
+function drawVisao(){drawVd();const d=E[I],b=E[0],g=k=>sp(d[k]/b[k]-1)+" vs "+b.l;$("kp").textContent="";
+[["Receita líquida",mil(d.R),"R",g("R")],["Lucro líquido",mil(d.LL),"LL",b.LL>0?g("LL"):"era "+mil(b.LL)],["Margem líquida",pc(d.ML),"ML","era "+pc(b.ML)],["Liquidez corrente",n2(d.LC),"LC","era "+n2(b.LC)],["Ciclo financeiro",dd(d.CF),"CF","era "+dd(b.CF)],["Endividamento",pc(d.END),"END","era "+pc(b.END)]].forEach(([l,v,k,t])=>{const c=el("div","card kpi"),m=I?cmp(k,I,I-1):0;c.append(el("b",0,v),el("span",0,l),el("div","mu",t),el("div",m>0?"up":m<0?"dn":"mu",I?(m>0?"▲ melhorou":m<0?"▼ piorou":"● estável")+" vs "+E[I-1].l:""));$("kp").append(c)});
 const ix=k=>E.map(x=>x[k]/b[k]*100),ser=[{n:"Receita",v:ix("R"),c:"var(--ac)"},{n:"Contas a receber + estoques",v:E.map(x=>(x.AR+x.EST)/(b.AR+b.EST)*100),c:"var(--yl)"}];if(b.LL>0)ser.push({n:"Lucro líquido",v:ix("LL"),c:"var(--rd)"});
 $("ch").innerHTML=chart(ser,E.map(x=>x.l));
 const a=IND.map(x=>[x,x[4](d[x[0]])]).filter(([,s])=>s>0).sort((p,q)=>q[1]-p[1]).slice(0,5);$("al").textContent="";
 if(!a.length)$("al").append(el("li",0,"Nenhum alerta neste mês."));a.forEach(([x,s])=>$("al").append(el("li",0,SI[s]+" "+x[1]+": "+x[2](d[x[0]])+" ("+SN[s]+"). Era "+x[2](b[x[0]])+" em "+b.l+".")));
-$("pl").textContent="";plan(I).forEach(t=>$("pl").append(el("li",0,t)))}
+chk(D,I).forEach(w=>$("al").append(el("li",0,"⚠️ Confira os dados: "+w+".")));$("pl").textContent="";plan(I).forEach(t=>$("pl").append(el("li",0,t)))}
 const BP=[["Caixa e bancos","CX"],["Contas a receber","AR"],["Estoques","EST"],["Outros ativos circulantes","OAC"],["ATIVO CIRCULANTE","AC",1],["Realizável a longo prazo","RLP"],["Imobilizado","IMO"],["ATIVO TOTAL","AT",1],["Fornecedores","FOR"],["Obrigações fiscais e trabalhistas","OB"],["Empréstimos de curto prazo","ECP"],["PASSIVO CIRCULANTE","PC",1],["Empréstimos de longo prazo","ELP"],["Patrimônio líquido","PL"],["PASSIVO + PATRIMÔNIO LÍQUIDO","AT",1]];
 const DRE=[["Receita líquida","R",1],["(−) Custo das mercadorias vendidas","CMV"],["LUCRO BRUTO","LB",1],["(−) Despesas operacionais","OP"],["EBITDA","EBITDA",1],["(−) Depreciação","DEP"],["(−) Despesas financeiras","FIN"],["Lucro antes do IR/CSLL","LAIR"],["(−) IRPJ e CSLL (Lucro Presumido)","IR"],["LUCRO LÍQUIDO","LL",1]];
 function drawDemo(){const d=E[I],b=E[0],base=d[DM==="bp"?"AT":"R"],ah=(v,o)=>o?sp(v/o-1):"—";$("dt").textContent="";
-(DM==="bp"?BP:DRE).forEach(([n,k,t])=>{const tr=el("tr",t?"t":"");[n,Math.round(d[k]).toLocaleString("pt-BR"),pc(d[k]/base),ah(d[k],b[k]),I?ah(d[k],E[I-1][k]):"—"].forEach(v=>tr.append(el("td",0,v)));$("dt").append(tr)});
+(DM==="bp"?BP:DRE).forEach(([n,k,t])=>{const tr=el("tr",t?"t":"");const tone=(v,o)=>!o||Math.abs(v/o-1)<.05?"":((v>o)!==BAD.includes(k))?"up":"dn";[n,Math.round(d[k]).toLocaleString("pt-BR"),pc(d[k]/base),ah(d[k],b[k]),I?ah(d[k],E[I-1][k]):"—"].forEach((v,j)=>tr.append(el("td",j===3?tone(d[k],b[k]):j===4&&I?tone(d[k],E[I-1][k]):"",v)));$("dt").append(tr)});
 $("mbp").className=DM==="bp"?"p":"s";$("mdr").className=DM==="dre"?"p":"s"}
 function drawInd(){const g=$("ig");g.textContent="";[...new Set(IND.map(x=>x[5]))].forEach(gr=>{g.append(el("h3",0,gr));const w=el("div","grid");IND.filter(x=>x[5]===gr).forEach(x=>{const v=E[I][x[0]],c=el("div","card");
-c.append(el("div","mu",SI[x[4](v)]+" "+x[1]),el("span","big",x[2](v)));c.insertAdjacentHTML("beforeend",spark(x[0]));c.append(el("div","mu sm",x[3]),el("div","mu sm","Em "+E[0].l+": "+x[2](E[0][x[0]])));w.append(c)});g.append(w)});
+c.append(el("div","mu",SI[x[4](v)]+" "+x[1]),el("span","big",x[2](v)));c.insertAdjacentHTML("beforeend",spark(x[0]));const m=I?cmp(x[0],I,I-1):0;c.append(el("div",m>0?"up sm":m<0?"dn sm":"mu sm",I?(m>0?"▲ melhorou":m<0?"▼ piorou":"● estável")+" vs "+E[I-1].l:""),el("div","mu sm",x[3]),el("div","mu sm","Fórmula: "+FM[x[0]]),el("div","mu sm","Em "+E[0].l+": "+x[2](E[0][x[0]])));w.append(c)});g.append(w)});
 const e=E[I],c=el("div","box");c.append(el("b",0,"EBITDA do mês: "+mil(e.EBITDA)),el("div","mu","Despesa financeira do mês: "+mil(e.FIN)+" ("+pc(e.FIN/e.EBITDA)+" do EBITDA)."));g.append(c)}
 const KW=[[/liquidez corrente|corrente/,"LC"],[/seca/,"LS"],[/imediata|caixa/,"LI"],[/geral/,"LG"],[/liquidez/,"LC"],[/endivid|divida|juros|emprestimo/,"END"],[/receb/,"PMR"],[/estoque|estocagem/,"PME"],[/pagamento|fornecedor/,"PMP"],[/ciclo/,"CF"],[/bruta/,"MB"],[/liquida|lucro|margem/,"ML"],[/ebitda/,"ME"],[/roa|ativo/,"ROA"],[/roe|patrimonio|socio/,"ROE"]];
 function ans(q){const s=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -131,15 +155,27 @@ const ask=q=>{q=q.trim();if(q)say(q,ans(q))};
 $("bs").onclick=()=>{ask($("bi").value);$("bi").value=""};$("bi").addEventListener("keydown",e=>{if(e.key==="Enter")$("bs").click()});
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));$("be").onclick=()=>say("Explicar todos os indicadores",IND.map(x=>exp(x,I)).join("\n\n"));
 $("mbp").onclick=()=>{DM="bp";drawDemo()};$("mdr").onclick=()=>{DM="dre";drawDemo()};
-/* lançamento (contador) */
-const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas"],["OP","Despesas operacionais"],["FIN","Despesas financeiras"],["CX","Caixa e bancos"],["AR","Contas a receber"],["EST","Estoques"],["FOR","Fornecedores"]];
-function fill(){const df=$("df");df.textContent="";const l=el("div");l.append(el("label","mu","Mês (ex.: Dez/26)"));const i=document.createElement("input");i.id="f_l";i.type="text";l.append(i);df.append(l);
-F.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="f_"+k;x.type="number";x.min="0";x.step="any";x.value=D[D.length-1][k];w.append(x);df.append(w)})}
-$("fadd").onclick=()=>{const r={l:$("f_l").value.trim()};if(!r.l){$("fm").textContent="Informe o mês, ex.: Dez/26.";return}
-for(const[k,n]of F){const v=parseFloat(String($("f_"+k).value).replace(",","."));if(!(v>=0)||((k==="R"||k==="CMV")&&!(v>0))){$("fm").textContent="Confira o campo: "+n+".";return}r[k]=v}
-D.push(r);I=D.length-1;save();$("fm").textContent="Mês lançado. Todos os indicadores foram recalculados.";fill();refresh()};
-$("frm").onclick=()=>{if(D.length>2){D.pop();I=D.length-1;save();$("fm").textContent="Último mês removido.";fill();refresh()}};
-$("frs").onclick=()=>{D=gen();I=D.length-1;save();$("fm").textContent="Dados de exemplo restaurados.";fill();refresh()};
+/* lançamento, importação e sincronização (contador) */
+const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas"],["OP","Despesas operacionais"],["FIN","Despesas financeiras"],["CX","Caixa e bancos"],["AR","Contas a receber"],["EST","Estoques"],["FOR","Fornecedores"]],FXL=[["dep","Depreciação mensal"],["oac","Outros ativos circulantes"],["rlp","Realizável a longo prazo"],["imo","Imobilizado"],["elp","Empréstimos de longo prazo"],["pl0","Patrimônio líquido inicial (antes do 1º mês)"]];
+const ms=t=>{$("fm").textContent=t},pack=()=>({meses:D.map(r=>({l:r.l,R:r.R,CMV:r.CMV,OP:r.OP,FIN:r.FIN,CX:r.CX,AR:r.AR,EST:r.EST,FOR:r.FOR})),fx:Object.fromEntries(FXL.map(([k])=>[k,FX[k]]))});
+let SY="",busy=0;const stat=t=>{const s=$("sy");if(s)s.textContent=t||(SY==="ok"?"☁️ Dados sincronizados: empresário e contador veem os mesmos números em qualquer aparelho.":"⚠️ Não consegui sincronizar. Os dados ficaram salvos só neste navegador. Confira se o Redis está conectado ao projeto no Vercel.")};
+async function push(){if(!me||me.r!=="adm")return;busy=1;stat("⏳ Enviando…");try{const r=await fetch("/api/dados",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+me.t},body:JSON.stringify(pack())});if(r.status===401){$("lo").click();$("lm").textContent="Sessão expirada. Entre novamente.";return}if(!r.ok)throw 0;SY="ok"}catch(e){SY="off"}finally{busy=0}stat()}
+async function pull(){if(busy)return;try{const r=await fetch("/api/dados",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();SY="ok";const d=j.d;if(d&&valid(d.meses)&&JSON.stringify(pack())!==JSON.stringify(d)){const end=I>=D.length-1;D=d.meses;Object.assign(FX,d.fx||{});if(end||I>=D.length)I=D.length-1;save();refresh()}}catch(e){SY="off"}stat()}
+function fill(src){const r=src||D[D.length-1],df=$("df");df.textContent="";const l=el("div");l.append(el("label","mu","Mês (ex.: Dez/26)"));const i=document.createElement("input");i.id="f_l";i.type="text";i.maxLength=12;i.value=src?src.l:"";l.append(i);df.append(l);
+F.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="f_"+k;x.type="number";x.min="0";x.step="any";x.value=r[k];w.append(x);df.append(w)});
+const fx=$("fx");fx.textContent="";FXL.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="x_"+k;x.type="number";x.step="any";x.value=FX[k];w.append(x);fx.append(w)})}
+function rowIn(){const r={l:$("f_l").value.trim().slice(0,12)};if(!r.l){ms("Informe o mês, ex.: Dez/26.");return null}
+for(const[k,n]of F){const v=parseFloat(String($("f_"+k).value).replace(",","."));if(!(v>=0)||((k==="R"||k==="CMV")&&!(v>0))){ms("Confira o campo: "+n+".");return null}r[k]=v}return r}
+async function commit(A,msg,n){const w=chk(A,n);if(w.length&&!confirm("Atenção: "+w.join("; ")+".\n\nSalvar mesmo assim?"))return;D=A;I=n;save();fill();refresh();ms(msg);await push()}
+$("fadd").onclick=()=>{const r=rowIn();if(r)commit([...D,r],"Mês lançado. Indicadores recalculados.",D.length)};
+$("fld").onclick=()=>{fill(D[I]);ms("Dados de "+D[I].l+" carregados no formulário.")};
+$("fupd").onclick=()=>{const r=rowIn();if(!r)return;const A=D.slice();A[I]=r;commit(A,"Mês atualizado.",I)};
+$("frm").onclick=()=>{if(D.length>2){D=D.slice(0,-1);I=D.length-1;save();fill();refresh();ms("Último mês removido.");push()}};
+$("fimp").onclick=()=>{const n=t=>{t=String(t).trim();return parseFloat(t.includes(",")?t.replace(/\./g,"").replace(",","."):t)},A=[];
+$("imp").value.split(/\n/).forEach(ln=>{const c=ln.split(/[;\t]/).map(t=>t.trim());if(c.length<9)return;const v=c.slice(1,9).map(n);if(v.some(x=>isNaN(x)||x<0))return;A.push({l:c[0].slice(0,12),R:v[0],CMV:v[1],OP:v[2],FIN:v[3],CX:v[4],AR:v[5],EST:v[6],FOR:v[7]})});
+if(!valid(A)){ms("Não consegui ler. Use 9 colunas por linha, pelo menos 2 meses, receita e CMV maiores que zero.");return}commit(A,A.length+" meses importados.",A.length-1)};
+$("fxs").onclick=()=>{const o={};for(const[k]of FXL){const v=parseFloat(String($("x_"+k).value).replace(",","."));if(isNaN(v)){ms("Confira as premissas.");return}o[k]=v}const old={...FX};Object.assign(FX,o);const w=chk(D,D.length-1);if(w.length&&!confirm("Atenção: "+w.join("; ")+".\n\nSalvar mesmo assim?")){Object.assign(FX,old);return}save();refresh();ms("Premissas salvas.");push()};
+$("frs").onclick=()=>{if(!confirm("Voltar aos dados de exemplo?"))return;Object.assign(FX,FX0);D=gen();I=D.length-1;save();fill();refresh();ms("Dados de exemplo restaurados.");push()};
 function refresh(){E=calc(D);if(I>=D.length)I=D.length-1;const m=$("mes");m.textContent="";D.forEach((r,i)=>m.add(new Option(r.l,i)));m.value=I;document.querySelectorAll(".b0").forEach(s=>s.textContent=D[0].l);drawVisao();drawDemo();drawInd();drawChat()}
 $("mes").onchange=e=>{I=+e.target.value;refresh()};
 /* navegação, tema e login */
@@ -149,7 +185,7 @@ function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.s
 document.querySelectorAll(".thm").forEach(b=>b.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
 const SK="indicadorPlus.sess",ses=v=>{try{v?sessionStorage.setItem(SK,JSON.stringify(v)):sessionStorage.removeItem(SK)}catch(e){}};
 function enter(u){me=u;ses(u);document.body.dataset.role=u.r;$("login").classList.add("hide");$("app").classList.remove("hide");$("whot").textContent=u.r==="adm"?"Contador":u.n;
-const nv=$("nav");nv.textContent="";ALL.filter(([k])=>ROLE[u.r].includes(k)).forEach(([id,t])=>{const b=el("button",0,t);b.dataset.id=id;b.onclick=()=>show(id);nv.append(b)});fill();refresh();show("visao");scrollTo(0,0)}
+const nv=$("nav");nv.textContent="";ALL.filter(([k])=>ROLE[u.r].includes(k)).forEach(([id,t])=>{const b=el("button",0,t);b.dataset.id=id;b.onclick=()=>show(id);nv.append(b)});fill();refresh();show("visao");scrollTo(0,0);pull()}
 function pickTab(c){$("fcli").classList.toggle("hide",!c);$("fadm").classList.toggle("hide",c);$("tc").className=c?"p":"s";$("ta").className=c?"s":"p";$("lm").textContent=""}
 $("tc").onclick=()=>pickTab(true);$("ta").onclick=()=>pickTab(false);
 $("lgc").onclick=()=>{const n=$("ln").value.trim();if(n.length<2){$("lm").textContent="Informe o seu nome.";return}try{localStorage.setItem("indicadorPlus.nome",n)}catch(e){}enter({r:"emp",n})};
@@ -161,4 +197,5 @@ catch(e){$("lm").textContent="Sem conexão com o servidor de login."}b.disabled=
 $("lo").onclick=()=>{ses(null);me=null;$("app").classList.add("hide");$("login").classList.remove("hide");$("lp").value="";document.body.removeAttribute("data-role")};
 try{$("ln").value=localStorage.getItem("indicadorPlus.nome")||""}catch(e){}
 try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&ROLE[s.r]){if(s.r==="adm")fetch("/api/auth",{headers:{Authorization:"Bearer "+s.t}}).then(r=>{if(r.ok)enter(s);else ses(null)}).catch(()=>ses(null));else enter(s)}}catch(e){}
+$("pr").onclick=()=>print();setInterval(()=>{if(me&&!document.hidden)pull()},20000);
 </script></body></html>
