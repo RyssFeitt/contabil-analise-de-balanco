@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
 <script>try{if(localStorage.getItem("indicadorPlus.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
 <title>Indicador+ | Grupo Norte Alimentos</title>
 <style>
 :root{--bg:#F8FAFC;--sf:#FFF;--tx:#1E293B;--mu:#64748B;--bd:#E2E8F0;--th:#F1F5F9;--ac:#0F766E;--acd:#115E59;--acs:#CCFBF1;--rd:#DC2626;--yl:#B45309;--ys:#FEF3C7;--sh:0 2px 8px rgba(0,0,0,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -43,18 +44,52 @@ ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repea
 .lgd{display:flex;gap:12px;flex-wrap:wrap}.lgd span{font-size:13px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 .ed input{width:92px;padding:6px 8px}.ed input.l{width:78px}.ed td{padding:6px 8px}.ed td.c{text-align:right}
 input[type=range]{width:100%;padding:0}details{margin:14px 0}summary{cursor:pointer;font-weight:800}
-</style></head><body>
-<div id="login"><div class="lg"><h1>📊 Indicador+</h1><p class="sub">Grupo Norte Alimentos S.A.</p><button class="s thm" type="button">🌙 Modo escuro</button>
+
+/* ===== visual moderno: fundo, gradientes, hover e animações ===== */
+:root{--r:18px;--sh:0 6px 24px rgba(15,118,110,.08),0 1px 3px rgba(0,0,0,.05);--shh:0 14px 36px rgba(15,118,110,.18),0 2px 6px rgba(0,0,0,.06);--gr:linear-gradient(135deg,#0F766E,#2563EB)}
+:root[data-theme=dark]{--sh:0 6px 24px rgba(0,0,0,.35);--shh:0 14px 36px rgba(0,0,0,.55),0 0 0 1px rgba(45,212,191,.25);--gr:linear-gradient(135deg,#14B8A6,#3B82F6)}
+body{position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60vmax 45vmax at 8% -5%,rgba(20,184,166,.22),transparent 60%),radial-gradient(50vmax 40vmax at 100% 10%,rgba(59,130,246,.17),transparent 60%),radial-gradient(45vmax 35vmax at 70% 110%,rgba(245,158,11,.14),transparent 60%);animation:drift 24s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cg fill='%230F766E' fill-opacity='.10'%3E%3Crect x='20' y='210' width='60' height='90' rx='8'/%3E%3Crect x='110' y='180' width='60' height='120' rx='8'/%3E%3Crect x='200' y='190' width='60' height='110' rx='8'/%3E%3Crect x='290' y='140' width='60' height='160' rx='8'/%3E%3Crect x='380' y='110' width='60' height='190' rx='8'/%3E%3Crect x='470' y='60' width='60' height='240' rx='8'/%3E%3C/g%3E%3Cpolyline points='50,190 140,160 230,170 320,120 410,90 500,40' fill='none' stroke='%232563EB' stroke-opacity='.22' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right -20px bottom -10px/min(640px,95vw),radial-gradient(rgba(100,116,139,.22) 1px,transparent 1.3px) 0 0/24px 24px}
+#spb{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gr);z-index:50;transition:width .1s}
+header{background:color-mix(in srgb,var(--sf) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gr)}
+h1{letter-spacing:-.5px}.gt{background:var(--gr);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.box{background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--r);transition:transform .25s,box-shadow .25s,border-color .25s;animation:up .5s cubic-bezier(.2,.7,.2,1) backwards}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shh);border-color:var(--ac)}.box:hover{box-shadow:var(--shh)}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.2s}.card:nth-child(6){animation-delay:.25s}
+section:not(.hide){animation:fi .4s ease backwards}
+nav button{box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s}
+nav button:hover{transform:translateY(-2px);box-shadow:var(--shh);border-color:var(--ac)}
+nav button.on{background:var(--gr);border-color:transparent;color:#fff}
+button{transition:transform .15s,box-shadow .2s,filter .2s}button:active{transform:scale(.97)}
+button.p{background:var(--gr);color:#fff}button.p:hover,button.g:hover,button.s:hover{transform:translateY(-2px);box-shadow:var(--shh)}button.p:hover{filter:brightness(1.08)}
+:root[data-theme=dark] button.p,:root[data-theme=dark] nav button.on,:root[data-theme=dark] .bb.cli{color:#0F172A}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 20%,transparent)}input[type=range]{accent-color:var(--ac)}
+tbody tr{transition:background .15s}tbody tr:hover td{background:var(--acs)}
+.bb:last-child{animation:pop .3s ease backwards}.bb.cli{background:var(--gr);color:#fff}
+.lg{box-shadow:var(--shh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--sf) 86%,transparent);animation:pop .6s cubic-bezier(.2,.9,.3,1.2) backwards}.lg h1{font-size:32px}
+.cb{cursor:pointer}.cb rect{transition:filter .2s,opacity .2s;transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) backwards}.cb:hover rect{filter:brightness(1.15);opacity:1}.cb text{pointer-events:none}
+.hb{display:grid;grid-template-columns:minmax(130px,200px) 1fr 76px;gap:12px;align-items:center;margin:14px 0}
+.hb .tr{height:22px;border-radius:99px;background:var(--th);overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:growx .9s cubic-bezier(.2,.8,.2,1) backwards;transition:filter .2s}.hb:hover .tr i{filter:brightness(1.12)}
+.hb .hv{text-align:right;font-size:18px}.hb .hl{font-weight:800}
+#hs svg{max-width:600px;display:block}.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:10px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes fi{from{opacity:0;transform:translateY(8px)}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes growx{from{transform:scaleX(0)}}@keyframes drift{to{transform:translate3d(0,-2%,0) scale(1.08)}}
+@media(max-width:600px){.hb{grid-template-columns:1fr 76px}.hb .hl{grid-column:1;grid-row:1}.hb .hv{grid-column:2;grid-row:1}.hb .tr{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body::before,body::after,#spb{display:none!important}.card,.box{animation:none!important;backdrop-filter:none}}
+</style></head><body><div id="spb"></div>
+<div id="login"><div class="lg"><h1>📊 <span class="gt">Indicador+</span></h1><p class="sub">Grupo Norte Alimentos S.A.</p><button class="s thm" type="button">🌙 Modo escuro</button>
 <div class="row"><button class="p" id="tc">Sou empresário</button><button class="s" id="ta">Sou contador</button></div>
 <div id="fcli"><label for="ln" class="mu">Usuário</label><input type="text" id="ln" autocomplete="username" autocapitalize="none" placeholder="Informado pelo seu contador"><label for="lcp" class="mu">Senha</label><input type="password" id="lcp" autocomplete="current-password"><button class="p" id="lgc">Entrar como empresário</button></div>
 <div id="fadm" class="hide"><label for="lu" class="mu">Usuário</label><input type="text" id="lu" autocomplete="username"><label for="lp" class="mu">Senha</label><input type="password" id="lp" autocomplete="current-password"><button class="p" id="lga">Entrar como contador</button></div>
 <div class="msg" id="lm"></div><div class="msg">Empresário: o acesso (usuário e senha) é liberado pelo seu contador e dá direito a painel, balanço, indicadores e agente de IA. Contador: também lança os números e gerencia os acessos.</div></div></div>
 <div id="app" class="hide">
-<header><div class="hw"><div><h1>📊 Indicador+</h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <button class="s" id="mp" type="button" aria-label="Mês anterior">◀</button> <select id="mes"></select> <button class="s" id="mn" type="button" aria-label="Próximo mês">▶</button></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="pr" type="button">🖨️ Imprimir</button><button class="s" id="lo">Sair</button></div></div></header>
+<header><div class="hw"><div><h1>📊 <span class="gt">Indicador+</span></h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <button class="s" id="mp" type="button" aria-label="Mês anterior">◀</button> <select id="mes"></select> <button class="s" id="mn" type="button" aria-label="Próximo mês">▶</button></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="pr" type="button">🖨️ Imprimir</button><button class="s" id="lo">Sair</button></div></div></header>
 <nav id="nav"></nav>
 <main>
 <section id="visao"><div class="box vd" id="vd"></div><div class="kpis" id="kp"></div>
-<div class="box"><h3>Faturamento cresceu, lucro não acompanhou</h3><div class="mu">Índice com <span class="b0"></span> = 100. Mostra para onde o dinheiro está indo.</div><div id="ch"></div></div>
+<div class="box"><h3 id="cht"></h3><div id="ch"></div></div>
 <div class="box"><h3>Onde está o dinheiro da empresa</h3><div class="mu">Composição do ativo no mês selecionado.</div><div id="cp"></div></div>
 <div class="box"><h3>Nota de saúde financeira</h3><div id="hs"></div></div>
 <div class="box rv"><b>🤖 Alertas do agente</b><ul id="al"></ul></div>
@@ -144,20 +179,28 @@ return o.length?o:["Os prazos estão no nível de "+b.l+". Continue acompanhando
 function chart(ser,lab){const w=640,h=200,p=28,all=ser.flatMap(s=>s.v),mn=Math.min(...all),mx=Math.max(...all),X=i=>p+i*(w-2*p)/(lab.length-1||1),Y=v=>h-p-(v-mn)/((mx-mn)||1)*(h-2*p);
 return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Gráfico de índices por mês" style="width:100%;height:auto">'+ser.map(s=>'<polyline fill="none" stroke="'+s.c+'" stroke-width="3" points="'+s.v.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")+'"/>').join("")+lab.map((l,i)=>i%2?"":'<text x="'+X(i).toFixed(1)+'" y="'+(h-6)+'" text-anchor="middle" font-size="11" fill="var(--mu)">'+esc(l)+'</text>').join("")+'</svg><div class="mu">'+ser.map(s=>'<span style="color:'+s.c+'">● '+s.n+'</span>').join(" &nbsp; ")+'</div>'}
 const spark=k=>{const v=E.map(x=>x[k]),mn=Math.min(...v),mx=Math.max(...v);return '<svg viewBox="0 0 100 32" style="width:100%;height:36px" aria-hidden="true"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="'+v.map((y,i)=>(i*100/(v.length-1)).toFixed(1)+","+(28-(y-mn)/((mx-mn)||1)*24).toFixed(1)).join(" ")+'"/></svg>'};
+/* gráficos fáceis: colunas por mês e barras de comparação */
+function cols(v,lab,fmt,col,sel){const o=Math.max(0,v.length-12),vv=v.slice(o),ll=lab.slice(o),w=520,h=210,t=24,b=28,mx=Math.max(...vv,0),mn=Math.min(...vv,0),Y=x=>t+(mx-x)/((mx-mn)||1)*(h-t-b),sl=w/vv.length,bw=Math.min(40,sl*.62),z=Y(0),n0=x=>Math.round(x).toLocaleString("pt-BR");
+return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto" role="img" aria-label="Gráfico de colunas por mês">'+(mn<0?'<line x1="0" x2="'+w+'" y1="'+z.toFixed(1)+'" y2="'+z.toFixed(1)+'" stroke="var(--bd)" stroke-dasharray="4 4"/>':"")+vv.map((x,i)=>{const cx=sl*i+sl/2,y0=Y(Math.max(x,0)),on=i+o===sel;
+return '<g class="cb" data-i="'+(i+o)+'"><title>'+esc(ll[i])+": "+fmt(x)+'</title><rect x="'+(cx-bw/2).toFixed(1)+'" y="'+y0.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(Math.abs(Y(x)-z),2).toFixed(1)+'" rx="6" fill="'+(x<0?"var(--rd)":col)+'" opacity="'+(on?1:.5)+'"/><text x="'+cx.toFixed(1)+'" y="'+(y0-6).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="'+(on?800:600)+'" fill="var(--tx)">'+n0(x)+'</text><text x="'+cx.toFixed(1)+'" y="'+(h-8)+'" text-anchor="middle" font-size="12" font-weight="'+(on?800:400)+'" fill="var(--mu)">'+esc(ll[i])+'</text></g>'}).join("")+'</svg>'}
+function hbars(a){const m=Math.max(...a.map(x=>Math.abs(x[1])),.01);return a.map(([n,p,good,tip])=>{const c=Math.abs(p)<.01?"var(--mu)":(p>0)===good?"var(--gn)":"var(--rd)";return '<div class="hb"><div class="hl">'+n+'<div class="mu sm">'+tip+'</div></div><div class="tr"><i style="width:'+Math.max(Math.abs(p)/m*100,2).toFixed(1)+'%;background:'+c+'"></i></div><b class="hv" style="color:'+c+'">'+sp(p)+'</b></div>'}).join("")}
+const pick=id=>$(id).querySelectorAll("[data-i]").forEach(g=>g.onclick=()=>{I=+g.dataset.i;refresh()});
 /* telas */
 const SC=i=>Math.round(IND.reduce((a,x)=>a+[100,50,0][x[4](E[i][x[0]])],0)/IND.length);
 function drawEx(){const d=E[I],b=E[0],seg=[["Caixa",d.CX,"#16A34A"],["Contas a receber",d.AR,"#F59E0B"],["Estoques",d.EST,"#EA580C"],["Outros circulantes",d.OAC,"#94A3B8"],["Realizável LP + imobilizado",d.RLP+d.IMO,"#2563EB"]];
 $("cp").innerHTML='<div class="sb" role="img" aria-label="Composição do ativo">'+seg.map(x=>'<i style="width:'+(x[1]/d.AT*100).toFixed(1)+'%;background:'+x[2]+'"></i>').join("")+'</div><div class="lgd">'+seg.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+" "+pc(x[1]/d.AT)+" ("+mil(x[1])+")</span>").join("")+'</div><div class="mu">Dinheiro parado em contas a receber + estoques: <b>'+pc((d.AR+d.EST)/d.AT)+'</b> do ativo (em '+esc(b.l)+' era '+pc((b.AR+b.EST)/b.AT)+').</div>';
 const s=SC(I),p=I?SC(I-1):null,col=s>=70?"var(--gn)":s>=40?"var(--yl)":"var(--rd)";
-$("hs").innerHTML='<b style="font-size:26px;color:'+col+'">'+s+' / 100</b> '+(p===null?"":s>p?'<span class="up">▲ +'+(s-p):s<p?'<span class="dn">▼ '+(s-p):'<span class="mu">● 0')+(p===null?"":" vs "+esc(E[I-1].l)+"</span>")+'<div class="sc"><i style="width:'+s+'%;background:'+col+'"></i></div><div class="mu">Média dos 14 indicadores: cada um vale 100 (ok), 50 (atenção) ou 0 (crítico).</div>'+chart([{n:"Nota de saúde",v:E.map((x,i)=>SC(i)),c:"var(--ac)"}],E.map(x=>x.l))}
+$("hs").innerHTML='<b style="font-size:26px;color:'+col+'">'+s+' / 100</b> '+(p===null?"":s>p?'<span class="up">▲ +'+(s-p):s<p?'<span class="dn">▼ '+(s-p):'<span class="mu">● 0')+(p===null?"":" vs "+esc(E[I-1].l)+"</span>")+'<div class="sc"><i style="width:'+s+'%;background:'+col+'"></i></div><div class="mu">Média dos 14 indicadores: cada um vale 100 (ok), 50 (atenção) ou 0 (crítico).</div>'+'<div class="mu sm">Nota de cada mês · clique numa coluna para ver o mês</div>'+cols(E.map((x,i)=>SC(i)),E.map(x=>x.l),v=>v+" de 100","var(--ac)",I);pick("hs")}
 function drawSim(){const d=E[I],a=+$("s1").value,e=+$("s2").value,f=+$("s3").value;$("v1").textContent=a;$("v2").textContent=e;$("v3").textContent=f;
 const ra=d.R*a/30,re=d.CMV*e/30,rf=d.CMV*f/30,tot=ra+re+rf,k=tot>0?Math.min(1,Math.max(0,d.ECP)/tot):0,T=tot*k,pc2=d.PC-(ra+re)*k,lc=(d.AC-(ra+re)*k)/pc2,cf=d.CF-(a+e+f)*k,ec=T*FX.jr,ll=d.LL+ec;$("sr").textContent="";
 [["Caixa liberado",mil(T),"usado para quitar empréstimos"],["Empréstimos de curto prazo",mil(d.ECP-T),"eram "+mil(d.ECP)],["Economia de juros",mil(ec)+" por mês","≈ "+mil(ec*12)+" por ano"],["Lucro líquido do mês",mil(ll),"era "+mil(d.LL)+" · margem "+pc(ll/d.R)],["Liquidez corrente",n2(lc),"era "+n2(d.LC)],["Ciclo financeiro",dd(cf),"era "+dd(d.CF)]].forEach(([l,v,t])=>{const c=el("div","card kpi");c.append(el("b",l==="Economia de juros"||l==="Lucro líquido do mês"?"gn":0,v),el("span",0,l),el("div","mu",t));$("sr").append(c)})}
 
 function drawVisao(){drawVd();drawEx();const d=E[I],b=E[0],g=k=>sp(d[k]/b[k]-1)+" vs "+b.l;$("kp").textContent="";
 [["Receita líquida",mil(d.R),"R",g("R")],["Lucro líquido",mil(d.LL),"LL",b.LL>0?g("LL"):"era "+mil(b.LL)],["Margem líquida",pc(d.ML),"ML","era "+pc(b.ML)],["Liquidez corrente",n2(d.LC),"LC","era "+n2(b.LC)],["Ciclo financeiro",dd(d.CF),"CF","era "+dd(b.CF)],["Endividamento",pc(d.END),"END","era "+pc(b.END)]].forEach(([l,v,k,t])=>{const c=el("div","card kpi"),m=I?cmp(k,I,I-1):0;c.append(el("b",k==="LL"||k==="ML"?(d[k]>=0?"gn":"neg"):0,v),el("span",0,l),el("div","mu",t),el("div",m>0?"up":m<0?"dn":"mu",I?(m>0?"▲ melhorou":m<0?"▼ piorou":"● estável")+" vs "+E[I-1].l:""));$("kp").append(c)});
-const ix=k=>E.map(x=>x[k]/b[k]*100),ser=[{n:"Receita",v:ix("R"),c:"var(--bl)"},{n:"Contas a receber + estoques",v:E.map(x=>(x.AR+x.EST)/(b.AR+b.EST)*100),c:"var(--yl)"}];if(b.LL>0)ser.push({n:"Lucro líquido",v:ix("LL"),c:"var(--gn)"});
-$("ch").innerHTML=chart(ser,E.map(x=>x.l));
+const it=[["Receita (vendas)",d.R/b.R-1,true,"quanto a empresa vende"]];if(b.LL>0)it.push(["Lucro líquido",d.LL/b.LL-1,true,"o que sobra no fim"]);it.push(["Dinheiro parado",(d.AR+d.EST)/(b.AR+b.EST)-1,false,"a receber + estoques"]);if(b.ECP>0)it.push(["Dívida de curto prazo",d.ECP/b.ECP-1,false,"empréstimos que vencem logo"]);
+const gR=d.R/b.R-1,gL=b.LL>0?d.LL/b.LL-1:null;$("cht").textContent=!I?"Ponto de partida: "+b.l:gL===null?"Evolução desde "+b.l:gL<gR-.02?"As vendas cresceram mais que o lucro":"O lucro acompanhou as vendas";
+$("ch").innerHTML='<div class="mu">Comparação de '+esc(d.l)+' com '+esc(b.l)+'. 🟢 verde = bom para a empresa · 🔴 vermelho = ruim.</div>'+hbars(it)+'<div class="cg"><div><b>💰 Quanto a empresa vendeu por mês</b><div class="mu sm">R$ mil · clique numa coluna para ver o mês</div>'+cols(E.map(x=>x.R),E.map(x=>x.l),mil,"var(--bl)",I)+'</div><div><b>🏁 Quanto sobrou de lucro por mês</b><div class="mu sm">R$ mil · verde = lucro, vermelho = prejuízo</div>'+cols(E.map(x=>x.LL),E.map(x=>x.l),mil,"var(--gn)",I)+'</div></div>';
+pick("ch");
 const a=IND.map(x=>[x,x[4](d[x[0]])]).filter(([,s])=>s>0).sort((p,q)=>q[1]-p[1]).slice(0,5);$("al").textContent="";
 if(!a.length)$("al").append(el("li",0,"Nenhum alerta neste mês."));a.forEach(([x,s])=>$("al").append(el("li",0,SI[s]+" "+x[1]+": "+x[2](d[x[0]])+" ("+SN[s]+"). Era "+x[2](b[x[0]])+" em "+b.l+".")));
 chk(D,I).forEach(w=>$("al").append(el("li",0,"⚠️ Confira os dados: "+w+".")));$("pl").textContent="";plan(I).forEach(t=>$("pl").append(el("li",0,t)))}
@@ -266,4 +309,5 @@ try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&ROLE[s.r]){fetch("/api/
 $("pr").onclick=()=>print();
 $("mp").onclick=()=>{if(I>0){I--;refresh()}};$("mn").onclick=()=>{if(I<D.length-1){I++;refresh()}};["s1","s2","s3"].forEach(i=>$(i).oninput=drawSim);
 $("csv").onclick=()=>{const t="\ufeff"+[["Mês",...IND.map(x=>x[1])],...E.map(e=>[e.l,...IND.map(x=>String(e[x[0]]).replace(".",","))])].map(r=>r.join(";")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="indicadores.csv";document.body.append(a);a.click();a.remove()};setInterval(()=>{if(me&&!document.hidden)pull()},20000);
+addEventListener("scroll",()=>{const h=document.documentElement;$("spb").style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%"},{passive:true});
 </script></body></html>
