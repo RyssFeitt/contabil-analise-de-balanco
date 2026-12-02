@@ -46,9 +46,9 @@ input[type=range]{width:100%;padding:0}details{margin:14px 0}summary{cursor:poin
 </style></head><body>
 <div id="login"><div class="lg"><h1>📊 Indicador+</h1><p class="sub">Grupo Norte Alimentos S.A.</p><button class="s thm" type="button">🌙 Modo escuro</button>
 <div class="row"><button class="p" id="tc">Sou empresário</button><button class="s" id="ta">Sou contador</button></div>
-<div id="fcli"><label for="ln" class="mu">Seu nome</label><input type="text" id="ln" placeholder="Ex.: Maria Souza" autocomplete="name"><button class="p" id="lgc">Entrar como empresário</button></div>
+<div id="fcli"><label for="ln" class="mu">Usuário</label><input type="text" id="ln" autocomplete="username" autocapitalize="none" placeholder="Informado pelo seu contador"><label for="lcp" class="mu">Senha</label><input type="password" id="lcp" autocomplete="current-password"><button class="p" id="lgc">Entrar como empresário</button></div>
 <div id="fadm" class="hide"><label for="lu" class="mu">Usuário</label><input type="text" id="lu" autocomplete="username"><label for="lp" class="mu">Senha</label><input type="password" id="lp" autocomplete="current-password"><button class="p" id="lga">Entrar como contador</button></div>
-<div class="msg" id="lm"></div><div class="msg">Empresário: painel, balanço, indicadores e agente de IA. Contador: também lança os números de cada mês.</div></div></div>
+<div class="msg" id="lm"></div><div class="msg">Empresário: o acesso (usuário e senha) é liberado pelo seu contador e dá direito a painel, balanço, indicadores e agente de IA. Contador: também lança os números e gerencia os acessos.</div></div></div>
 <div id="app" class="hide">
 <header><div class="hw"><div><h1>📊 Indicador+</h1><p class="sub">Painel de BI com agente de IA · Grupo Norte Alimentos S.A.</p></div><div class="who row"><span id="whot"></span><label class="mu">Mês <button class="s" id="mp" type="button" aria-label="Mês anterior">◀</button> <select id="mes"></select> <button class="s" id="mn" type="button" aria-label="Próximo mês">▶</button></label><button class="s thm" type="button">🌙 Modo escuro</button><button class="s" id="pr" type="button">🖨️ Imprimir</button><button class="s" id="lo">Sair</button></div></div></header>
 <nav id="nav"></nav>
@@ -68,13 +68,17 @@ input[type=range]{width:100%;padding:0}details{margin:14px 0}summary{cursor:poin
 <label class="mu">Girar o estoque <b id="v2">0</b> dias mais rápido</label><input type="range" id="s2" min="0" max="30" value="0">
 <label class="mu">Pagar fornecedores <b id="v3">0</b> dias mais tarde</label><input type="range" id="s3" min="0" max="15" value="0"></div><div class="kpis" id="sr"></div></section>
 <section id="ia" class="hide"><div class="box"><b>💬 Pergunte ao agente</b><div class="bm" id="bm"></div>
-<div class="row"><input type="text" id="bi" placeholder="Ex.: o que é liquidez seca?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
-<div class="row"><button class="g" data-q="Por que o lucro não acompanha as vendas?">Por que o lucro não acompanha?</button><button class="g" data-q="O que fazer?">O que fazer?</button><button class="g" data-q="Quais são os alertas?">Alertas</button><button class="g" id="be">Explicar todos os indicadores</button></div></div></section>
+<div class="row"><input type="text" id="bi" placeholder="Ex.: como foi outubro? / o que é liquidez seca?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
+<div class="row"><button class="g" data-q="Por que o lucro não acompanha as vendas?">Por que o lucro não acompanha?</button><button class="g" data-q="O que fazer?">O que fazer?</button><button class="g" data-q="Quais são os alertas?">Alertas</button><button class="g" data-q="Faça um resumo do mês">Resumo do mês</button><button class="g" data-q="E se eu receber 5 dias mais cedo?">Simular prazos</button><button class="g" id="be">Explicar todos os indicadores</button></div></div></section>
 <section id="dados" class="hide"><div class="box"><h3>📝 Lançamentos mensais</h3><div class="mu">Edite direto na tabela (R$ mil). Use 🗑️ para excluir um mês e “+ Adicionar mês” para incluir o próximo. Nada vale até clicar em Salvar. Lucro e empréstimos de curto prazo são calculados sozinhos.</div>
 <div class="tw ed"><table><thead><tr><th>Mês</th><th>Receita</th><th>CMV</th><th>Desp. oper.</th><th>Desp. fin.</th><th>Caixa</th><th>A receber</th><th>Estoques</th><th>Fornec.</th><th>Lucro</th><th>Empr. CP</th><th></th></tr></thead><tbody id="eb"></tbody></table></div>
 <div class="row"><button class="g" id="ea" type="button">+ Adicionar mês</button><button class="p" id="es" type="button">💾 Salvar alterações</button><button class="s" id="ex" type="button">Descartar alterações</button><span class="msg" id="dirty"></span></div></div>
 <details class="box"><summary>📥 Colar os números do grupo</summary><div class="mu">Uma linha por mês: Mês;Receita;CMV;Desp. operacionais;Desp. financeiras;Caixa;A receber;Estoques;Fornecedores (separados por ponto e vírgula ou tab). Os dados vão para a tabela acima, para você revisar antes de salvar.</div><textarea id="imp" rows="5" style="width:100%;font:inherit;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:10px"></textarea><div class="row"><button class="p" id="fimp" type="button">Carregar na tabela</button></div></details>
 <details class="box"><summary>⚙️ Premissas fixas do balanço</summary><div class="mu">Valores em R$ mil, iguais em todos os meses.</div><div class="f" id="fx"></div><div class="row"><button class="p" id="fxs" type="button">Salvar premissas</button></div></details>
+<div class="box"><h3>🔑 Acessos dos empresários</h3><div class="mu">Só entra como empresário quem tiver usuário e senha criados aqui, um por cliente. Anote a senha ao criar: ela não fica visível depois (use “Nova senha” se o cliente esquecer).</div>
+<div class="f"><div><label class="mu" for="an">Nome do cliente</label><input id="an" type="text" maxlength="40"></div><div><label class="mu" for="au">Usuário</label><input id="au" type="text" maxlength="24" autocapitalize="none"></div><div><label class="mu" for="ap">Senha (mín. 6)</label><input id="ap" type="text" maxlength="32" autocomplete="off"></div></div>
+<div class="row"><button class="s" id="ag" type="button">🎲 Gerar senha</button><button class="p" id="ac" type="button">Criar acesso</button></div>
+<div class="msg" id="am"></div><div class="tw"><table><thead><tr><th>Cliente</th><th>Usuário</th><th>Situação</th><th></th></tr></thead><tbody id="at"></tbody></table></div></div>
 <div class="row"><button class="s" id="frs" type="button">Restaurar dados de exemplo</button></div><div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
 <div class="msg">Valores em R$ mil. Dados fictícios de exemplo do Grupo Norte Alimentos, criados para demonstrar o painel.</div>
 </main></div>
@@ -90,7 +94,7 @@ function gen(){const L=["Dez/25","Jan/26","Fev/26","Mar/26","Abr/26","Mai/26","J
 L.forEach((l,m)=>{const R=4200+150*m,CMV=Math.round(R*(1-(.22-.0032*m)));o.push({l,R,CMV,OP:Math.round(R*(.105+.00045*m)),FIN:Math.round(FX.jr*(ecp+FX.elp)),CX:900-50*m,AR:Math.round(R*(28+2.2*m)/30),EST:Math.round(CMV*(30+2.5*m)/30),FOR:Math.round(CMV*(38-.9*m)/30)});ecp=calc(o)[m].ECP});return o}
 const valid=a=>Array.isArray(a)&&a.length>=2&&a.every(r=>r&&r.l&&r.R>0&&r.CMV>0);let D;try{let j=JSON.parse(localStorage.getItem(LK));if(j&&!Array.isArray(j)){Object.assign(FX,j.fx||{});j=j.meses}if(!valid(j))throw 0;D=j}catch(e){D=gen()}
 const save=()=>{try{localStorage.setItem(LK,JSON.stringify({meses:D,fx:FX}))}catch(e){}};
-let E=calc(D),I=D.length-1,DM="bp",me=null,CH=[];
+let E=calc(D),I=D.length-1,DM="bp",me=null,CH=[],CL=[];try{localStorage.removeItem("indicadorPlus.cli")}catch(e){}
 /* indicadores: [chave, nome, formato, explicação simples, status(0 ok,1 atenção,2 crítico), grupo] */
 const IND=[
 ["LC","Liquidez corrente",n2,"Quanto a empresa tem em bens e direitos de curto prazo para cada R$ 1,00 de dívida que vence em até 12 meses.",v=>v<1?2:v<1.5?1:0,"Liquidez"],
@@ -166,24 +170,53 @@ function drawInd(){const g=$("ig");g.textContent="";[...new Set(IND.map(x=>x[5])
 c.append(el("div","mu",SI[x[4](v)]+" "+x[1]),el("span","big",x[2](v)));c.insertAdjacentHTML("beforeend",spark(x[0]));const m=I?cmp(x[0],I,I-1):0;c.append(el("div",m>0?"up sm":m<0?"dn sm":"mu sm",I?(m>0?"▲ melhorou":m<0?"▼ piorou":"● estável")+" vs "+E[I-1].l:""),el("div","mu sm",x[3]),el("div","mu sm","Fórmula: "+FM[x[0]]),el("div","mu sm","Em "+E[0].l+": "+x[2](E[0][x[0]])));w.append(c)});g.append(w)});
 const e=E[I],c=el("div","box");c.append(el("b",0,"EBITDA do mês: "+mil(e.EBITDA)),el("div","mu","Despesa financeira do mês: "+mil(e.FIN)+" ("+pc(e.FIN/e.EBITDA)+" do EBITDA)."));g.append(c)}
 const KW=[[/liquidez corrente|corrente/,"LC"],[/seca/,"LS"],[/imediata|caixa/,"LI"],[/geral/,"LG"],[/liquidez/,"LC"],[/endivid|divida|juros|emprestimo/,"END"],[/receb/,"PMR"],[/estoque|estocagem/,"PME"],[/pagamento|fornecedor/,"PMP"],[/ciclo/,"CF"],[/bruta/,"MB"],[/liquida|lucro|margem/,"ML"],[/ebitda/,"ME"],[/roa|ativo/,"ROA"],[/roe|patrimonio|socio/,"ROE"]];
-function ans(q){const s=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-if(/por ?que|nao acompanh/.test(s)&&/lucro|venda|fatur/.test(s))return why(I);
-if(/o que fazer|decis|sugest|dica|resolver|ajud/.test(s))return plan(I).join("\n");
-if(/alerta|risco|problema/.test(s)){const a=IND.filter(x=>x[4](E[I][x[0]])>0);return a.length?a.map(x=>exp(x,I)).join("\n\n"):"Nenhum alerta neste mês."}
-for(const[r,k]of KW)if(r.test(s))return exp(IND.find(x=>x[0]===k),I);
-return "Posso explicar liquidez, endividamento, prazos médios, ciclo financeiro, margens, EBITDA, ROA e ROE, dizer por que o lucro não acompanha as vendas e sugerir o que fazer. Experimente uma dessas perguntas."}
-function drawChat(){const b=$("bm");b.textContent="";(CH.length?CH:[{f:"bot",t:"Olá! Sou o agente do Indicador+. Explico cada indicador em linguagem simples e aviso quando algo sai do esperado. Use os botões abaixo ou escreva sua pergunta."}]).forEach(m=>{const d=el("div","bb "+m.f);d.append(el("div",0,m.t));b.append(d)});b.scrollTop=b.scrollHeight}
-function say(q,r){CH.push({f:"cli",t:q},{f:"bot",t:r});drawChat()}
+const MRE=/\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez(?!\s+dias?))(\/\d{2})?\b/g;let LQ="";
+function mIdx(s){const m=s.match(MRE);if(!m)return null;const x=m[m.length-1];for(let i=D.length-1;i>=0;i--){const l=D[i].l.toLowerCase();if(x.includes("/")?l===x:l.startsWith(x.slice(0,3)))return i}return null}
+function resumo(i){const d=E[i],p=i?E[i-1]:null,sc=SC(i),a=IND.map(x=>[x,x[4](d[x[0]])]).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).slice(0,3);
+return "Resumo de "+d.l+":\n• Receita "+mil(d.R)+(p?" ("+sp(d.R/p.R-1)+" vs "+p.l+")":"")+" e lucro líquido "+mil(d.LL)+" (margem "+pc(d.ML)+").\n• Nota de saúde financeira: "+sc+"/100"+(p?" ("+(sc>SC(i-1)?"subiu":sc<SC(i-1)?"caiu":"igual")+" vs "+p.l+")":"")+".\n• "+(a.length?"Atenção a: "+a.map(([x,v])=>SI[v]+" "+x[1]+" ("+x[2](d[x[0]])+")").join("; ")+".":"Nenhum indicador fora do esperado.")+"\n• Próximo passo: "+(i?plan(i)[0]:"escolha um mês mais recente para comparar.")}
+function simu(s,i){const d=E[i],n=+(s.match(/(\d+)\s*dias?/)||[0,5])[1],a=/receb|cobr/.test(s)?n:0,e=/estoque|giro|girar/.test(s)?n:0,f=/fornecedor|pagar|pagamento/.test(s)?Math.min(n,15):0,tot=d.R*a/30+d.CMV*(e+f)/30,k=tot>0?Math.min(1,Math.max(0,d.ECP)/tot):0,T=tot*k,w=[a&&"receber "+a+" dias mais cedo",e&&"girar o estoque "+e+" dias mais rápido",f&&"pagar fornecedores "+f+" dias mais tarde"].filter(Boolean).join(" e ");
+return "Simulação em "+d.l+" ("+w+"): liberaria cerca de "+mil(T)+" de caixa. Usado para quitar empréstimos de curto prazo, economizaria "+mil(T*FX.jr)+" por mês (≈ "+mil(T*FX.jr*12)+" por ano). Quer ajustar? Use a aba 🎛️ Simulador."}
+function ans(q,fu){const s=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),mi=mIdx(s),i=mi==null?I:mi,r=(t,n)=>(LQ=q,mi==null||n?t:"Em "+D[i].l+":\n"+t);
+if(/^(oi|ola|bom dia|boa tarde|boa noite)\b/.test(s))return "Olá"+(me&&me.n?", "+me.n.split(" ")[0]:"")+"! Posso resumir o mês, explicar indicadores, apontar alertas, sugerir ações e simular prazos. Por onde quer começar?";
+if(/^(ajuda|help)\b|o que voce (faz|sabe)|o que posso perguntar/.test(s))return "Posso:\n1) resumir o mês (\"como foi outubro?\");\n2) explicar qualquer indicador (\"o que é liquidez seca?\");\n3) mostrar os alertas;\n4) explicar por que o lucro não acompanha as vendas;\n5) sugerir ações;\n6) simular prazos (\"e se eu receber 7 dias mais cedo?\").\nCite o mês na pergunta para analisar outro período.";
+if(/e se |simul|quanto (liber|economi)/.test(s)&&/receb|cobr|estoque|giro|girar|fornecedor|pagar|pagamento/.test(s))return r(simu(s,i),1);
+if(/resumo|panorama|situacao|como (foi|ficou|esta|estamos|anda|vai)|visao geral/.test(s))return r(resumo(i),1);
+if(/por ?que|nao acompanh/.test(s)&&/lucro|venda|fatur/.test(s))return r(why(i));
+if(/o que fazer|decis|sugest|dica|resolver|ajud|melhorar/.test(s))return r(plan(i).join("\n"));
+if(/alerta|risco|problema|pior|critic/.test(s)){const a=IND.filter(x=>x[4](E[i][x[0]])>0);return r(a.length?a.map(x=>exp(x,i)).join("\n\n"):"Nenhum alerta neste mês.")}
+for(const[g,k]of KW)if(g.test(s))return r(exp(IND.find(x=>x[0]===k),i)+(/formula|calcul/.test(s)?"\nFórmula: "+FM[k]:""));
+if(mi!=null&&LQ&&!fu)return ans(LQ+" "+D[i].l.toLowerCase(),1);
+return "Ainda não sei responder isso. Tente: “como foi o último mês?”, “o que é liquidez seca?”, “quais são os alertas?”, “por que o lucro não acompanha?” ou “e se eu receber 5 dias mais cedo?”."}
+function drawChat(){const b=$("bm");b.textContent="";(CH.length?CH:[{f:"bot",t:"Olá"+(me&&me.n?", "+me.n.split(" ")[0]:"")+"! Sou o agente do Indicador+. Resumo o mês, explico cada indicador em linguagem simples, aviso o que sai do esperado e simulo prazos. Use os botões ou escreva (cite um mês, como “e em setembro?”)."}]).forEach(m=>{const d=el("div","bb "+m.f);d.append(el("div",0,m.t));b.append(d)});b.scrollTop=b.scrollHeight}
+function say(q,r){CH.push({f:"cli",t:q});drawChat();setTimeout(()=>{CH.push({f:"bot",t:r});drawChat()},350)}
 const ask=q=>{q=q.trim();if(q)say(q,ans(q))};
 $("bs").onclick=()=>{ask($("bi").value);$("bi").value=""};$("bi").addEventListener("keydown",e=>{if(e.key==="Enter")$("bs").click()});
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));$("be").onclick=()=>say("Explicar todos os indicadores",IND.map(x=>exp(x,I)).join("\n\n"));
 $("mbp").onclick=()=>{DM="bp";drawDemo()};$("mdr").onclick=()=>{DM="dre";drawDemo()};
+/* acessos dos empresários: criados pelo contador e verificados no servidor (senha nunca fica no navegador) */
+const am=t=>{$("am").textContent=t},gp=()=>{const c="abcdefghjkmnpqrstuvwxyz23456789";return[...crypto.getRandomValues(new Uint8Array(8))].map(x=>c[x%c.length]).join("")};
+async function api(b){try{const r=await fetch("/api/clientes",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+me.t},body:JSON.stringify(b)}),j=await r.json().catch(()=>({}));
+if(r.status===401){$("lo").click();$("lm").textContent="Sessão expirada. Entre novamente.";return null}
+if(!r.ok){am(j.error==="existe"?"Esse usuário já existe.":j.error==="invalid"?"Dados inválidos. Confira nome, usuário e senha.":"Não foi possível salvar. Confira o Redis e as variáveis no Vercel.");return null}
+CL=j.l||CL;drawAc();return j}catch(e){am("Sem conexão com o servidor.");return null}}
+async function loadAc(){if(!me||me.r!=="adm")return;try{const r=await fetch("/api/clientes",{headers:{Authorization:"Bearer "+me.t}});if(r.ok){CL=(await r.json()).l||[];drawAc()}}catch(e){}}
+function drawAc(){const b=$("at");if(!b)return;b.textContent="";if(!CL.length){const tr=el("tr"),td=el("td",0,"Nenhum acesso criado ainda.");td.colSpan=4;tr.append(td);b.append(tr)}
+CL.forEach(a=>{const tr=el("tr"),ac=el("td"),mk=(t,f)=>{const x=el("button","s",t);x.type="button";x.style.marginLeft="6px";x.onclick=f;return x};
+ac.append(mk("🔑 Nova senha",async()=>{const p=gp();if(await api({a:"senha",u:a.u,p}))am("Nova senha de "+a.n+" (usuário "+a.u+"): "+p+" · anote agora, ela não aparece de novo.")}),
+mk(a.on?"⛔ Bloquear":"✅ Liberar",async()=>{if(await api({a:"alternar",u:a.u}))am(a.n+(a.on?" bloqueado: não consegue mais entrar.":" liberado."))}),
+mk("🗑️",async()=>{if(confirm("Excluir o acesso de "+a.n+"?")&&await api({a:"excluir",u:a.u}))am("Acesso excluído.")}));
+tr.append(el("td",0,a.n),el("td",0,a.u),el("td",a.on?"up":"dn",a.on?"Liberado":"Bloqueado"),ac);b.append(tr)})}
+$("ag").onclick=()=>{$("ap").value=gp()};
+$("ac").onclick=async()=>{const n=$("an").value.trim(),u=$("au").value.trim().toLowerCase(),p=$("ap").value;
+if(n.length<2||!/^[a-z0-9._-]{3,24}$/.test(u)){am("Informe o nome e um usuário de 3 a 24 caracteres: letras minúsculas, números, ponto, hífen ou _.");return}
+if(p.length<6){am("A senha precisa ter pelo menos 6 caracteres.");return}
+if(await api({a:"criar",n,u,p})){$("an").value=$("au").value=$("ap").value="";am("Acesso criado. Usuário: "+u+" · Senha: "+p+" · entregue ao cliente e anote agora, ela não aparece de novo.")}};
 /* lançamento, importação e sincronização (contador) */
 const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas"],["OP","Despesas operacionais"],["FIN","Despesas financeiras"],["CX","Caixa e bancos"],["AR","Contas a receber"],["EST","Estoques"],["FOR","Fornecedores"]],FXL=[["dep","Depreciação mensal"],["oac","Outros ativos circulantes"],["rlp","Realizável a longo prazo"],["imo","Imobilizado"],["elp","Empréstimos de longo prazo"],["pl0","Patrimônio líquido inicial (antes do 1º mês)"]];
-const ms=t=>{$("fm").textContent=t},pack=()=>({meses:D.map(r=>({l:r.l,R:r.R,CMV:r.CMV,OP:r.OP,FIN:r.FIN,CX:r.CX,AR:r.AR,EST:r.EST,FOR:r.FOR})),fx:Object.fromEntries(FXL.map(([k])=>[k,FX[k]]))});
+const ms=t=>{$("fm").textContent=t},pack0=()=>({meses:D.map(r=>({l:r.l,R:r.R,CMV:r.CMV,OP:r.OP,FIN:r.FIN,CX:r.CX,AR:r.AR,EST:r.EST,FOR:r.FOR})),fx:Object.fromEntries(FXL.map(([k])=>[k,FX[k]]))}),pack=pack0;
 let SY="",busy=0;const stat=t=>{const s=$("sy");if(s)s.textContent=t||(SY==="ok"?"☁️ Dados sincronizados: empresário e contador veem os mesmos números em qualquer aparelho.":"⚠️ Não consegui sincronizar. Os dados ficaram salvos só neste navegador. Confira se o Redis está conectado ao projeto no Vercel.")};
 async function push(){if(!me||me.r!=="adm")return;busy=1;stat("⏳ Enviando…");try{const r=await fetch("/api/dados",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+me.t},body:JSON.stringify(pack())});if(r.status===401){$("lo").click();$("lm").textContent="Sessão expirada. Entre novamente.";return}if(!r.ok)throw 0;SY="ok"}catch(e){SY="off"}finally{busy=0}stat()}
-async function pull(){if(busy)return;try{const r=await fetch("/api/dados",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();SY="ok";const d=j.d;if(d&&valid(d.meses)&&JSON.stringify(pack())!==JSON.stringify(d)){const end=I>=D.length-1;D=d.meses;Object.assign(FX,d.fx||{});if(end||I>=D.length)I=D.length-1;save();refresh();if(!$("dirty").textContent)loadW()}}catch(e){SY="off"}stat()}
+async function pull(){if(busy||!me)return;try{const r=await fetch("/api/dados",{cache:"no-store",headers:{Authorization:"Bearer "+me.t}});if(r.status===401){const m=me.r==="emp"?"Seu acesso foi encerrado ou a sessão expirou. Entre novamente.":"Sessão expirada. Entre novamente.";$("lo").click();$("lm").textContent=m;return}if(!r.ok)throw 0;const j=await r.json();SY="ok";const d=j.d;if(d&&valid(d.meses)&&JSON.stringify(pack0())!==JSON.stringify({meses:d.meses,fx:d.fx})){const end=I>=D.length-1;D=d.meses;Object.assign(FX,d.fx||{});if(end||I>=D.length)I=D.length-1;save();refresh();if(!$("dirty").textContent)loadW()}}catch(e){SY="off"}stat()}
 let W=[],CE=[];const MN=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 const dirty=v=>{$("dirty").textContent=v?"● alterações não salvas":""};
 const nextL=l=>{const m=/^([A-Za-zç]{3})\/(\d{2})$/.exec(l||""),i=m?MN.indexOf(m[1]):-1;return i<0?"Mês "+(W.length+1):MN[(i+1)%12]+"/"+String((+m[2]+(i===11?1:0))%100).padStart(2,"0")};
@@ -201,7 +234,7 @@ const old=D.length;D=W.map(r=>({...r,l:String(r.l).trim()}));I=D.length>old?D.le
 $("fimp").onclick=()=>{const n=t=>{t=String(t).trim();return parseFloat(t.includes(",")?t.replace(/\./g,"").replace(",","."):t)},A=[];
 $("imp").value.split(/\n/).forEach(ln=>{const c=ln.split(/[;\t]/).map(t=>t.trim());if(c.length<9)return;const v=c.slice(1,9).map(n);if(v.some(x=>isNaN(x)||x<0))return;A.push({l:c[0].slice(0,12),R:v[0],CMV:v[1],OP:v[2],FIN:v[3],CX:v[4],AR:v[5],EST:v[6],FOR:v[7]})});
 if(!valid(A)){ms("Não consegui ler. Use 9 colunas por linha, pelo menos 2 meses, receita e CMV maiores que zero.");return}W=A;drawEd();dirty(1);ms(A.length+" meses carregados na tabela. Revise e clique em Salvar alterações.")};
-function fill(){const fx=$("fx");fx.textContent="";FXL.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="x_"+k;x.type="number";x.step="any";x.value=FX[k];w.append(x);fx.append(w)})}
+function fill(){drawAc();loadAc();const fx=$("fx");fx.textContent="";FXL.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="x_"+k;x.type="number";x.step="any";x.value=FX[k];w.append(x);fx.append(w)})}
 $("fxs").onclick=()=>{const o={};for(const[k]of FXL){const v=parseFloat(String($("x_"+k).value).replace(",","."));if(isNaN(v)){ms("Confira as premissas.");return}o[k]=v}const old={...FX};Object.assign(FX,o);const w=chk(D,D.length-1);if(w.length&&!confirm("Atenção: "+w.join("; ")+".\n\nSalvar mesmo assim?")){Object.assign(FX,old);return}save();refresh();ms("Premissas salvas.");push()};
 $("frs").onclick=()=>{if(!confirm("Voltar aos dados de exemplo?"))return;Object.assign(FX,FX0);D=gen();I=D.length-1;save();fill();refresh();loadW();ms("Dados de exemplo restaurados.");push()};
 function refresh(){E=calc(D);if(I>=D.length)I=D.length-1;const m=$("mes");m.textContent="";D.forEach((r,i)=>m.add(new Option(r.l,i)));m.value=I;document.querySelectorAll(".b0").forEach(s=>s.textContent=D[0].l);drawVisao();drawDemo();drawInd();drawSim();drawChat()}
@@ -216,15 +249,20 @@ function enter(u){me=u;ses(u);document.body.dataset.role=u.r;$("login").classLis
 const nv=$("nav");nv.textContent="";ALL.filter(([k])=>ROLE[u.r].includes(k)).forEach(([id,t])=>{const b=el("button",0,t);b.dataset.id=id;b.onclick=()=>show(id);nv.append(b)});fill();refresh();loadW();show("visao");scrollTo(0,0);pull()}
 function pickTab(c){$("fcli").classList.toggle("hide",!c);$("fadm").classList.toggle("hide",c);$("tc").className=c?"p":"s";$("ta").className=c?"s":"p";$("lm").textContent=""}
 $("tc").onclick=()=>pickTab(true);$("ta").onclick=()=>pickTab(false);
-$("lgc").onclick=()=>{const n=$("ln").value.trim();if(n.length<2){$("lm").textContent="Informe o seu nome.";return}try{localStorage.setItem("indicadorPlus.nome",n)}catch(e){}enter({r:"emp",n})};
+$("lgc").onclick=async()=>{const u=$("ln").value.trim().toLowerCase(),p=$("lcp").value,b=$("lgc"),m=$("lm");if(!u||!p){m.textContent="Informe usuário e senha.";return}
+b.disabled=true;m.textContent="Verificando…";
+try{const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({u,p,r:"emp"})});
+if(r.ok){const j=await r.json();try{localStorage.setItem("indicadorPlus.usr",u)}catch(e){}$("lcp").value="";m.textContent="";enter({r:"emp",n:j.n,u,t:j.token})}
+else m.textContent=r.status===401?"Usuário ou senha incorretos.":r.status===403?"Acesso bloqueado. Fale com o seu contador.":r.status===429?"Muitas tentativas. Aguarde 15 minutos.":"Login indisponível. Confira as variáveis de ambiente e o Redis no Vercel."}
+catch(e){m.textContent="Sem conexão com o servidor de login."}finally{b.disabled=false}};
 $("lga").onclick=async()=>{const b=$("lga");b.disabled=true;$("lm").textContent="Verificando…";
 try{const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({u:$("lu").value.trim(),p:$("lp").value})});
 if(r.ok){const j=await r.json();$("lm").textContent="";enter({r:"adm",n:"Contador",t:j.token})}else $("lm").textContent=r.status===401?"Usuário ou senha incorretos.":"Login indisponível. Confira as variáveis de ambiente no Vercel."}
 catch(e){$("lm").textContent="Sem conexão com o servidor de login."}b.disabled=false};
-["ln","lu","lp"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")$(i==="ln"?"lgc":"lga").click()}));
-$("lo").onclick=()=>{ses(null);me=null;$("app").classList.add("hide");$("login").classList.remove("hide");$("lp").value="";document.body.removeAttribute("data-role")};
-try{$("ln").value=localStorage.getItem("indicadorPlus.nome")||""}catch(e){}
-try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&ROLE[s.r]){if(s.r==="adm")fetch("/api/auth",{headers:{Authorization:"Bearer "+s.t}}).then(r=>{if(r.ok)enter(s);else ses(null)}).catch(()=>ses(null));else enter(s)}}catch(e){}
+["ln","lcp","lu","lp"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")$(i==="ln"||i==="lcp"?"lgc":"lga").click()}));
+$("lo").onclick=()=>{ses(null);me=null;$("app").classList.add("hide");$("login").classList.remove("hide");$("lp").value="";$("lcp").value="";document.body.removeAttribute("data-role")};
+try{$("ln").value=localStorage.getItem("indicadorPlus.usr")||""}catch(e){}
+try{const s=JSON.parse(sessionStorage.getItem(SK));if(s&&ROLE[s.r]){fetch("/api/auth",{headers:{Authorization:"Bearer "+s.t}}).then(r=>{if(r.ok)enter(s);else ses(null)}).catch(()=>ses(null))}}catch(e){}
 $("pr").onclick=()=>print();
 $("mp").onclick=()=>{if(I>0){I--;refresh()}};$("mn").onclick=()=>{if(I<D.length-1){I++;refresh()}};["s1","s2","s3"].forEach(i=>$(i).oninput=drawSim);
 $("csv").onclick=()=>{const t="\ufeff"+[["Mês",...IND.map(x=>x[1])],...E.map(e=>[e.l,...IND.map(x=>String(e[x[0]]).replace(".",","))])].map(r=>r.join(";")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="indicadores.csv";document.body.append(a);a.click();a.remove()};setInterval(()=>{if(me&&!document.hidden)pull()},20000);
