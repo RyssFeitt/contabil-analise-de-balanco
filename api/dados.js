@@ -1,7 +1,7 @@
 const { rd, session, ready, getClientes } = require("./_lib");
 const KEY = "ind:dados:"; // um registro por cliente: ind:dados:<usuario>
-const M = ["R", "CMV", "OP", "FIN", "CX", "AR", "EST", "FOR"];
-const X = ["dep", "oac", "rlp", "imo", "elp", "pl0"];
+const M = ["R", "CMV", "OP", "FIN", "CX", "AR", "EST", "FOR", "IR", "OB", "ECP"];
+const X = ["dep", "oac", "rlp", "imo", "elp"];
 const num = (v) => (typeof v === "number" && isFinite(v) && Math.abs(v) < 1e9 ? v : null);
 
 module.exports = async (req, res) => {
