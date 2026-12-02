@@ -132,13 +132,13 @@ td,.kpi b,.big,.hv{font-variant-numeric:tabular-nums}
 #login{background:transparent}.lg{border-radius:14px;padding:32px 28px;border-top:4px solid var(--ac);box-shadow:var(--shh);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--sf);animation:none}
 .lg h1{font-size:26px;font-weight:700;letter-spacing:-.3px}.lg .sub{font-weight:500}
 /* ===== lançamentos ===== */
-.ed table{min-width:1000px}.ed td{padding:4px 6px}.ed th{white-space:nowrap}
+.ed table{min-width:1300px}.ed td{padding:4px 6px}.ed th{white-space:nowrap}
 .ed input{width:100%;min-width:86px;text-align:right;border:1px solid transparent;background:transparent;padding:8px;border-radius:6px;font-variant-numeric:tabular-nums}
 .ed input.l{width:88px;text-align:left;font-weight:700}
 .ed tbody tr:hover input{border-color:var(--bd)}.ed input:focus{background:var(--sf);border-color:var(--ac)}
 .ed td:first-child,.ed th:first-child{position:sticky;left:0;z-index:1;background:var(--sf)}.ed th:first-child{background:var(--th)}
 .ed tbody tr:hover td:first-child{background:var(--th)}
-.ed td:nth-child(2),.ed td:nth-child(6),.ed td:nth-child(10),.ed tr:not(.gh) th:nth-child(2),.ed tr:not(.gh) th:nth-child(6),.ed tr:not(.gh) th:nth-child(10){border-left:1px solid var(--bd)}
+.ed td:nth-child(2),.ed td:nth-child(7),.ed td:nth-child(13),.ed tr:not(.gh) th:nth-child(2),.ed tr:not(.gh) th:nth-child(7),.ed tr:not(.gh) th:nth-child(13){border-left:1px solid var(--bd)}
 .ed td.c{font-weight:700}.ed td button{padding:6px 10px;font-size:13px}
 .gh th{text-align:center!important;font-size:11px;letter-spacing:.08em;color:var(--ac);background:var(--acs)}.gh th+th{border-left:1px solid var(--bd)}
 </style></head><body><div id="spb"></div>
@@ -163,11 +163,11 @@ td,.kpi b,.big,.hv{font-variant-numeric:tabular-nums}
 <section id="ind" class="hide"><div class="row"><span class="mu"><i class="dt" style="background:var(--gn)"></i>dentro do esperado<i class="dt" style="background:var(--yl)"></i>pede atenção<i class="dt" style="background:var(--rd)"></i>crítico</span><button class="g" id="csv" type="button">Baixar indicadores (CSV)</button></div><div id="ig"></div></section>
 
 <section id="ia" class="hide"><div class="box"><b>Pergunte ao agente</b><div class="bm" id="bm"></div>
-<div class="row"><input type="text" id="bi" placeholder="Ex.: como foi outubro? / o que é liquidez seca?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
+<div class="row"><input type="text" id="bi" placeholder="Pergunte do seu jeito. Ex.: por que a margem caiu?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
 <div class="row"><button class="g" data-q="Por que o lucro não acompanha as vendas?">Por que o lucro não acompanha?</button><button class="g" data-q="O que fazer?">O que fazer?</button><button class="g" data-q="Quais são os alertas?">Alertas</button><button class="g" data-q="Faça um resumo do mês">Resumo do mês</button><button class="g" id="be">Explicar todos os indicadores</button></div></div></section>
 <section id="dados" class="hide"><div class="box rv"><b>Cliente selecionado: <span id="lcn">—</span></b><div class="mu">Para trocar de cliente, use “Cliente” no topo.</div></div><div class="box"><h3>Cole os números do cliente</h3><div class="bm" id="pb"></div><textarea id="pi" rows="4" placeholder="Cole aqui o texto bruto. Ex.: Dezembro/26 — receita 4.850.000, CMV 3.700.000, aluguel 42 mil, salários 310 mil, juros 91 mil, caixa 640 mil, a receber 520 mil, estoque 1,25 milhão, fornecedores 930 mil" style="width:100%;margin-top:8px;font:inherit;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:10px"></textarea><div class="row"><button class="p" id="pe" type="button">Enviar</button><select id="pu" aria-label="Unidade dos números"><option value="auto">Unidade: automática</option><option value="reais">Valores em reais</option><option value="mil">Valores em R$ mil</option></select><button class="s" id="pz" type="button">Desfazer</button><button class="g" id="px" type="button">Ver exemplo</button></div></div>
 <div class="box"><h3>Lançamentos mensais</h3><div class="mu">Valores em R$ mil. Digite só os números: o ponto de milhar aparece sozinho (decimais com vírgula). Nada vale até clicar em Salvar.</div>
-<div class="tw ed"><table><thead><tr class="gh"><th></th><th colspan="4">Resultado do mês</th><th colspan="4">Posição no fim do mês</th><th colspan="2">Calculado</th><th></th></tr><tr><th>Mês</th><th>Receita</th><th>CMV</th><th>Desp. oper.</th><th>Desp. fin.</th><th>Caixa</th><th>A receber</th><th>Estoques</th><th>Fornec.</th><th>Lucro</th><th>Empr. CP</th><th></th></tr></thead><tbody id="eb"></tbody></table></div>
+<div class="tw ed"><table><thead><tr class="gh"><th></th><th colspan="5">Resultado do mês</th><th colspan="6">Posição no fim do mês</th><th colspan="2">Calculado</th><th></th></tr><tr><th>Mês</th><th>Receita</th><th>CMV</th><th>Desp. oper.</th><th>Desp. fin.</th><th>IRPJ/CSLL</th><th>Caixa</th><th>A receber</th><th>Estoques</th><th>Fornec.</th><th>Obrig. fisc.</th><th>Empr. CP</th><th>Lucro</th><th>Patrimônio</th><th></th></tr></thead><tbody id="eb"></tbody></table></div>
 <div class="row"><button class="g" id="ea" type="button">+ Adicionar mês</button><button class="p" id="es" type="button">Salvar alterações</button><button class="s" id="ex" type="button">Descartar alterações</button><span class="msg" id="dirty"></span></div></div>
 <details class="box"><summary>Premissas fixas do balanço</summary><div class="mu">Valores em R$ mil, iguais em todos os meses.</div><div class="f" id="fx"></div><div class="row"><button class="p" id="fxs" type="button">Salvar premissas</button></div></details>
 <div class="row"><button class="s" id="frs" type="button">Restaurar dados de exemplo</button></div><div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
@@ -182,12 +182,15 @@ td,.kpi b,.big,.hv{font-variant-numeric:tabular-nums}
 const LK="indicadorPlus.v1",$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mil=v=>"R$ "+Math.round(v).toLocaleString("pt-BR")+" mil",pc=v=>(v*100).toFixed(1).replace(".",",")+"%",n2=v=>v.toFixed(2).replace(".",","),dd=v=>Math.round(v)+" dias",sp=v=>(v>=0?"+":"")+pc(v);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-const FX={dep:60,oac:250,rlp:300,imo:3800,elp:2500,pl0:4000,irp:.02,obr:.06,jr:.0135},FX0={...FX};
-function calc(o){let pl=FX.pl0;return o.map(r=>{const LB=r.R-r.CMV,EBITDA=LB-r.OP,EBIT=EBITDA-FX.dep,LAIR=EBIT-r.FIN,IR=Math.round(r.R*FX.irp),LL=LAIR-IR;pl+=LL;
-const AC=r.CX+r.AR+r.EST+FX.oac,AT=AC+FX.rlp+FX.imo,OB=Math.round(r.R*FX.obr),ECP=AT-r.FOR-OB-FX.elp-pl,PC=r.FOR+OB+ECP,PMR=r.AR/r.R*30,PME=r.EST/r.CMV*30,PMP=r.FOR/r.CMV*30;
+const FX={dep:60,oac:250,rlp:300,imo:3800,elp:2500},FX0={...FX},LG={pl0:4000,irp:.02,obr:.06,jr:.0135}; /* LG: só para gerar o exemplo e converter dados antigos */
+const jm=d=>d.ECP+d.ELP>0?d.FIN/(d.ECP+d.ELP):0;
+function calcL(o,x){const Z={...FX,...LG,...x};let pl=Z.pl0;return o.map(r=>{const IR=Math.round(r.R*Z.irp);pl+=r.R-r.CMV-r.OP-Z.dep-r.FIN-IR;const AT=r.CX+r.AR+r.EST+Z.oac+Z.rlp+Z.imo,OB=Math.round(r.R*Z.obr);return{IR,OB,ECP:AT-r.FOR-OB-Z.elp-pl}})}
+const leg=(a,x)=>{const f=calcL(a,x);return a.map((r,i)=>({...r,IR:f[i].IR,OB:f[i].OB,ECP:Math.round(f[i].ECP)}))};
+function calc(o){return o.map(r=>{const LB=r.R-r.CMV,EBITDA=LB-r.OP,EBIT=EBITDA-FX.dep,LAIR=EBIT-r.FIN,IR=r.IR,LL=LAIR-IR;
+const AC=r.CX+r.AR+r.EST+FX.oac,AT=AC+FX.rlp+FX.imo,OB=r.OB,ECP=r.ECP,PC=r.FOR+OB+ECP,pl=AT-PC-FX.elp,PMR=r.AR/r.R*30,PME=r.EST/r.CMV*30,PMP=r.FOR/r.CMV*30;
 return{...r,LB,EBITDA,EBIT,LAIR,IR,LL,PL:pl,AC,AT,OB,ECP,PC,DEP:FX.dep,OAC:FX.oac,RLP:FX.rlp,IMO:FX.imo,ELP:FX.elp,LC:AC/PC,LS:(AC-r.EST)/PC,LI:r.CX/PC,LG:(AC+FX.rlp)/(PC+FX.elp),END:(PC+FX.elp)/AT,PMR,PME,PMP,CF:PMR+PME-PMP,MB:LB/r.R,ML:LL/r.R,ME:EBITDA/r.R,ROA:LL/AT,ROE:LL/pl}})}
 function gen(){const L=["Dez/25","Jan/26","Fev/26","Mar/26","Abr/26","Mai/26","Jun/26","Jul/26","Ago/26","Set/26","Out/26","Nov/26"],o=[];let ecp=1230;
-L.forEach((l,m)=>{const R=4200+150*m,CMV=Math.round(R*(1-(.22-.0032*m)));o.push({l,R,CMV,OP:Math.round(R*(.105+.00045*m)),FIN:Math.round(FX.jr*(ecp+FX.elp)),CX:900-50*m,AR:Math.round(R*(28+2.2*m)/30),EST:Math.round(CMV*(30+2.5*m)/30),FOR:Math.round(CMV*(38-.9*m)/30)});ecp=calc(o)[m].ECP});return o}
+L.forEach((l,m)=>{const R=4200+150*m,CMV=Math.round(R*(1-(.22-.0032*m)));o.push({l,R,CMV,OP:Math.round(R*(.105+.00045*m)),FIN:Math.round(LG.jr*(ecp+FX.elp)),CX:900-50*m,AR:Math.round(R*(28+2.2*m)/30),EST:Math.round(CMV*(30+2.5*m)/30),FOR:Math.round(CMV*(38-.9*m)/30)});ecp=calcL(o)[m].ECP});return leg(o)}
 const valid=a=>Array.isArray(a)&&a.length>=2&&a.every(r=>r&&r.l&&r.R>0&&r.CMV>0);let D=gen();
 const save=()=>{};try{localStorage.removeItem(LK)}catch(e){}
 let E=calc(D),I=D.length-1,DM="bp",me=null,CH=[],CL=[],CU="",CN="",SEM=2;/* SEM: 0 com dados, 1 sem dados lançados, 2 carregando, 3 erro */try{localStorage.removeItem("indicadorPlus.cli")}catch(e){}
@@ -213,7 +216,7 @@ const FM={LC:"Ativo circulante ÷ Passivo circulante",LS:"(Ativo circulante − 
 /* +1 melhorou, -1 piorou, 0 estável (tolerância de 2%) */
 const cmp=(k,a,b)=>{const x=E[a][k],y=E[b][k];if(Math.abs(x-y)<=Math.max(Math.abs(y)*.02,/^L[CSIG]$/.test(k)?.01:.0005))return 0;return(x>y?1:-1)*(DIR[k]||1)};
 function chk(A,n){const e=calc(A),d=e[n],p=e[n-1],w=[];if(!d)return w;
-if(d.ECP<0)w.push("os empréstimos de curto prazo ficaram negativos, ou seja, o balanço não fecha com esses valores");
+if(d.PL<=0)w.push("o patrimônio líquido ficou zero ou negativo: confira os valores do balanço e as premissas");
 if(d.ML>.25||d.ML<-.15)w.push("a margem líquida de "+pc(d.ML)+" é pouco realista para este tipo de negócio");
 if(p&&Math.abs(d.R/p.R-1)>.4)w.push("a receita variou "+sp(d.R/p.R-1)+" em relação ao mês anterior");
 if(d.CMV>=d.R)w.push("o custo das mercadorias é igual ou maior que a receita");return w}
@@ -234,7 +237,7 @@ const a=Math.max(0,d.AR-d.R*b.PMR/30),e=Math.max(0,d.EST-d.CMV*b.PME/30),f=Math.
 if(a>0)o.push("Cobrar mais rápido: voltar o prazo de recebimento de "+dd(d.PMR)+" para "+dd(b.PMR)+" liberaria cerca de "+mil(a)+".");
 if(e>0)o.push("Girar o estoque: baixar a estocagem de "+dd(d.PME)+" para "+dd(b.PME)+" (promoções do que está parado) liberaria cerca de "+mil(e)+".");
 if(f>0)o.push("Renegociar com fornecedores: voltar o prazo de pagamento de "+dd(d.PMP)+" para "+dd(b.PMP)+" daria cerca de "+mil(f)+" de fôlego.");
-if(t>0)o.push("Juntas, as ações somam "+mil(t)+", o equivalente a "+pc(t/d.ECP)+" dos empréstimos de curto prazo. Ao custo atual dos juros, isso economizaria cerca de "+mil(t*FX.jr)+" por mês, em vez de tomar crédito caro.");
+if(t>0)o.push("Juntas, as ações somam "+mil(t)+", o equivalente a "+pc(t/d.ECP)+" dos empréstimos de curto prazo. Ao custo atual dos juros, isso economizaria cerca de "+mil(t*jm(d))+" por mês, em vez de tomar crédito caro.");
 return o.length?o:["Os prazos estão no nível de "+b.l+". Continue acompanhando os indicadores."]}
 /* gráficos */
 function chart(ser,lab){const w=640,h=200,p=28,all=ser.flatMap(s=>s.v),mn=Math.min(...all),mx=Math.max(...all),X=i=>p+i*(w-2*p)/(lab.length-1||1),Y=v=>h-p-(v-mn)/((mx-mn)||1)*(h-2*p);
@@ -262,7 +265,7 @@ const a=IND.map(x=>[x,x[4](d[x[0]])]).filter(([,s])=>s>0).sort((p,q)=>q[1]-p[1])
 if(!a.length)$("al").append(el("li",0,"Nenhum alerta neste mês."));a.forEach(([x,s])=>$("al").append(el("li","s"+s,x[1]+": "+x[2](d[x[0]])+" · era "+x[2](b[x[0]]))));
 chk(D,I).forEach(w=>$("al").append(el("li",0,"Confira os dados: "+w+".")));$("pl").textContent="";plan(I).forEach(t=>$("pl").append(el("li",0,t)))}
 const BP=[["Caixa e bancos","CX"],["Contas a receber","AR"],["Estoques","EST"],["Outros ativos circulantes","OAC"],["ATIVO CIRCULANTE","AC",1],["Realizável a longo prazo","RLP"],["Imobilizado","IMO"],["ATIVO TOTAL","AT",1],["Fornecedores","FOR"],["Obrigações fiscais e trabalhistas","OB"],["Empréstimos de curto prazo","ECP"],["PASSIVO CIRCULANTE","PC",1],["Empréstimos de longo prazo","ELP"],["Patrimônio líquido","PL"],["PASSIVO + PATRIMÔNIO LÍQUIDO","AT",1]];
-const DRE=[["Receita líquida","R",1],["(−) Custo das mercadorias vendidas","CMV"],["LUCRO BRUTO","LB",1],["(−) Despesas operacionais","OP"],["EBITDA","EBITDA",1],["(−) Depreciação","DEP"],["(−) Despesas financeiras","FIN"],["Lucro antes do IR/CSLL","LAIR"],["(−) IRPJ e CSLL (Lucro Presumido)","IR"],["LUCRO LÍQUIDO","LL",1]];
+const DRE=[["Receita líquida","R",1],["(−) Custo das mercadorias vendidas","CMV"],["LUCRO BRUTO","LB",1],["(−) Despesas operacionais","OP"],["EBITDA","EBITDA",1],["(−) Depreciação","DEP"],["(−) Despesas financeiras","FIN"],["Lucro antes do IR/CSLL","LAIR"],["(−) IRPJ e CSLL","IR"],["LUCRO LÍQUIDO","LL",1]];
 function drawDemo(){const d=E[I],b=E[0],base=d[DM==="bp"?"AT":"R"],ah=(v,o)=>o?sp(v/o-1):"—";$("dt").textContent="";
 (DM==="bp"?BP:DRE).forEach(([n,k,t])=>{const tr=el("tr",t?"t":"");const tone=(v,o)=>!o||Math.abs(v/o-1)<.05?"":((v>o)!==BAD.includes(k))?"up":"dn";[n,Math.round(d[k]).toLocaleString("pt-BR"),pc(d[k]/base),ah(d[k],b[k]),I?ah(d[k],E[I-1][k]):"—"].forEach((v,j)=>tr.append(el("td",j===3?tone(d[k],b[k]):j===4&&I?tone(d[k],E[I-1][k]):"",v)));$("dt").append(tr)});
 $("mbp").className=DM==="bp"?"p":"s";$("mdr").className=DM==="dre"?"p":"s"}
@@ -275,7 +278,7 @@ function mIdx(s){const m=s.match(MRE);if(!m)return null;const x=m[m.length-1];fo
 function resumo(i){const d=E[i],p=i?E[i-1]:null,sc=SC(i),a=IND.map(x=>[x,x[4](d[x[0]])]).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).slice(0,3);
 return "Resumo de "+d.l+":\n• Receita "+mil(d.R)+(p?" ("+sp(d.R/p.R-1)+" vs "+p.l+")":"")+" e lucro líquido "+mil(d.LL)+" (margem "+pc(d.ML)+").\n• Nota de saúde financeira: "+sc+"/100"+(p?" ("+(sc>SC(i-1)?"subiu":sc<SC(i-1)?"caiu":"igual")+" vs "+p.l+")":"")+".\n• "+(a.length?"Atenção a: "+a.map(([x,v])=>SI[v]+" "+x[1]+" ("+x[2](d[x[0]])+")").join("; ")+".":"Nenhum indicador fora do esperado.")+"\n• Próximo passo: "+(i?plan(i)[0]:"escolha um mês mais recente para comparar.")}
 function simu(s,i){const d=E[i],n=+(s.match(/(\d+)\s*dias?/)||[0,5])[1],a=/receb|cobr/.test(s)?n:0,e=/estoque|giro|girar/.test(s)?n:0,f=/fornecedor|pagar|pagamento/.test(s)?Math.min(n,15):0,tot=d.R*a/30+d.CMV*(e+f)/30,k=tot>0?Math.min(1,Math.max(0,d.ECP)/tot):0,T=tot*k,w=[a&&"receber "+a+" dias mais cedo",e&&"girar o estoque "+e+" dias mais rápido",f&&"pagar fornecedores "+f+" dias mais tarde"].filter(Boolean).join(" e ");
-return "Simulação em "+d.l+" ("+w+"): liberaria cerca de "+mil(T)+" de caixa. Usado para quitar empréstimos de curto prazo, economizaria "+mil(T*FX.jr)+" por mês (≈ "+mil(T*FX.jr*12)+" por ano)."}
+return "Simulação em "+d.l+" ("+w+"): liberaria cerca de "+mil(T)+" de caixa. Usado para quitar empréstimos de curto prazo, economizaria "+mil(T*jm(d))+" por mês (≈ "+mil(T*jm(d)*12)+" por ano)."}
 function ans(q,fu){const s=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),mi=mIdx(s),i=mi==null?I:mi,r=(t,n)=>(LQ=q,mi==null||n?t:"Em "+D[i].l+":\n"+t);
 if(/^(oi|ola|bom dia|boa tarde|boa noite)\b/.test(s))return "Olá"+(me&&me.n?", "+me.n.split(" ")[0]:"")+"! Posso resumir o mês, explicar indicadores, apontar alertas, sugerir ações e simular prazos. Por onde quer começar?";
 if(/^(ajuda|help)\b|o que voce (faz|sabe)|o que posso perguntar/.test(s))return "Posso:\n1) resumir o mês (\"como foi outubro?\");\n2) explicar qualquer indicador (\"o que é liquidez seca?\");\n3) mostrar os alertas;\n4) explicar por que o lucro não acompanha as vendas;\n5) sugerir ações;\n6) simular prazos (\"e se eu receber 7 dias mais cedo?\").\nCite o mês na pergunta para analisar outro período.";
@@ -287,9 +290,17 @@ if(/alerta|risco|problema|pior|critic/.test(s)){const a=IND.filter(x=>x[4](E[i][
 for(const[g,k]of KW)if(g.test(s))return r(exp(IND.find(x=>x[0]===k),i)+(/formula|calcul/.test(s)?"\nFórmula: "+FM[k]:""));
 if(mi!=null&&LQ&&!fu)return ans(LQ+" "+D[i].l.toLowerCase(),1);
 return "Ainda não sei responder isso. Tente: “como foi o último mês?”, “o que é liquidez seca?”, “quais são os alertas?”, “por que o lucro não acompanha?” ou “e se eu receber 5 dias mais cedo?”."}
-function drawChat(){const b=$("bm");b.textContent="";(CH.length?CH:[{f:"bot",t:"Olá"+(me&&me.n?", "+me.n.split(" ")[0]:"")+"! Sou o agente do Indicador+. Toque num botão ou escreva sua pergunta."}]).forEach(m=>{const d=el("div","bb "+m.f);d.append(el("div",0,m.t));b.append(d)});b.scrollTop=b.scrollHeight}
+function drawChat(){const b=$("bm");b.textContent="";(CH.length?CH:[{f:"bot",t:"Olá"+(me&&me.n?", "+me.n.split(" ")[0]:"")+"! Sou o agente do Indicador+. Pergunte do seu jeito sobre os números da empresa ou toque num botão."}]).forEach(m=>{const d=el("div","bb "+m.f);d.append(el("div",0,m.t));b.append(d)});b.scrollTop=b.scrollHeight}
 function say(q,r){CH.push({f:"cli",t:q});drawChat();setTimeout(()=>{CH.push({f:"bot",t:r});drawChat()},350)}
-const ask=q=>{q=q.trim();if(q)say(q,ans(q))};
+const kv=(e,ks)=>ks.map(k=>k+"="+Math.round(e[k])).join(", "),ik=e=>IND.map(x=>x[1]+" "+x[2](e[x[0]])+" ("+SN[x[4](e[x[0]])]+")").join("; ");
+function ctxIA(){const d=E[I],b=E[0],p=I?E[I-1]:null,DK=["R","CMV","LB","OP","EBITDA","DEP","FIN","LAIR","IR","LL"],BK=["CX","AR","EST","OAC","AC","RLP","IMO","AT","FOR","OB","ECP","PC","ELP","PL"];
+return (SEM?"AVISO: dados de exemplo, não são reais.\n":"")+"Cliente: "+(CN||"não informado")+". Mês selecionado: "+d.l+". Primeiro mês da série: "+b.l+". Valores em R$ mil.\nSiglas: R receita, CMV custo das mercadorias, LB lucro bruto, OP despesas operacionais, DEP depreciação, FIN despesas financeiras, IR impostos, LL lucro líquido, CX caixa, AR contas a receber, EST estoques, OAC outros ativos circulantes, AC ativo circulante, RLP realizável a longo prazo, IMO imobilizado, AT ativo total, FOR fornecedores, OB obrigações fiscais e trabalhistas, ECP empréstimos de curto prazo, PC passivo circulante, ELP empréstimos de longo prazo, PL patrimônio líquido.\nDRE de "+d.l+": "+kv(d,DK)+"\nBalanço de "+d.l+": "+kv(d,BK)+"\nIndicadores de "+d.l+": "+ik(d)+"\n"+(p?"Indicadores do mês anterior ("+p.l+"): "+ik(p)+"\n":"")+"DRE de "+b.l+": "+kv(b,DK)+"\nBalanço de "+b.l+": "+kv(b,BK)+"\nIndicadores de "+b.l+": "+ik(b)+"\nSérie mensal (receita / lucro líquido / margem líquida / liquidez corrente / endividamento / ciclo financeiro / nota de saúde): "+E.map((e,i)=>e.l+": "+Math.round(e.R)+" / "+Math.round(e.LL)+" / "+pc(e.ML)+" / "+n2(e.LC)+" / "+pc(e.END)+" / "+dd(e.CF)+" / "+SC(i)).join("; ")+"\nFórmulas: "+IND.map(x=>x[1]+" = "+FM[x[0]]).join("; ")}
+let AIOFF=0,AIB=0;
+async function ask(q){q=q.trim();if(!q||AIB)return;CH.push({f:"cli",t:q});if(AIOFF){CH.push({f:"bot",t:ans(q)});drawChat();return}
+const h=CH.slice(0,-1).slice(-8);CH.push({f:"bot",t:"Analisando…"});drawChat();AIB=1;let t=null;
+try{const r=await fetch("/api/agente",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+me.t},body:JSON.stringify({q,h,ctx:ctxIA()})});
+if(r.ok)t=(await r.json()).t;else if(r.status===503)AIOFF=1;else if(r.status===401){AIB=0;$("lo").click();$("lm").textContent="Sessão expirada. Entre novamente.";return}else if(r.status===429)t="Muitas perguntas em pouco tempo. Tente de novo daqui a pouco."}catch(e){}
+AIB=0;CH[CH.length-1]={f:"bot",t:t||ans(q)};drawChat()}
 $("bs").onclick=()=>{ask($("bi").value);$("bi").value=""};$("bi").addEventListener("keydown",e=>{if(e.key==="Enter")$("bs").click()});
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>ask(b.dataset.q));$("be").onclick=()=>say("Explicar todos os indicadores",IND.map(x=>exp(x,I)).join("\n\n"));
 $("mbp").onclick=()=>{DM="bp";drawDemo()};$("mdr").onclick=()=>{DM="dre";drawDemo()};
@@ -320,20 +331,20 @@ function syncCs(){if(!me||me.r!=="adm")return;const c=$("cs");c.textContent="";C
 if(!CL.some(a=>a.u===CU)){let u="";try{u=localStorage.getItem("indicadorPlus.sel")||""}catch(e){}if(!CL.some(a=>a.u===u))u=CL.length?CL[0].u:"";openClient(u);c.value=u;if(!u)show("acc")}else{c.value=CU;CN=CL.find(a=>a.u===CU).n;banner()}}
 $("cs").onchange=()=>{if($("dirty").textContent&&!confirm("Há alterações não salvas deste cliente. Trocar mesmo assim?")){$("cs").value=CU;return}openClient($("cs").value)};
 /* lançamento, importação e sincronização (contador) */
-const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas"],["OP","Despesas operacionais"],["FIN","Despesas financeiras"],["CX","Caixa e bancos"],["AR","Contas a receber"],["EST","Estoques"],["FOR","Fornecedores"]],FXL=[["dep","Depreciação mensal"],["oac","Outros ativos circulantes"],["rlp","Realizável a longo prazo"],["imo","Imobilizado"],["elp","Empréstimos de longo prazo"],["pl0","Patrimônio líquido inicial (antes do 1º mês)"]];
-const ms=t=>{$("fm").textContent=t},pack0=()=>({meses:D.map(r=>({l:r.l,R:r.R,CMV:r.CMV,OP:r.OP,FIN:r.FIN,CX:r.CX,AR:r.AR,EST:r.EST,FOR:r.FOR})),fx:Object.fromEntries(FXL.map(([k])=>[k,FX[k]]))}),pack=pack0;
+const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas"],["OP","Despesas operacionais"],["FIN","Despesas financeiras"],["IR","IRPJ e CSLL"],["CX","Caixa e bancos"],["AR","Contas a receber"],["EST","Estoques"],["FOR","Fornecedores"],["OB","Obrigações fiscais e trabalhistas"],["ECP","Empréstimos de curto prazo"]],FXL=[["dep","Depreciação mensal"],["oac","Outros ativos circulantes"],["rlp","Realizável a longo prazo"],["imo","Imobilizado"],["elp","Empréstimos de longo prazo"]];
+const ms=t=>{$("fm").textContent=t},pack0=()=>({meses:D.map(r=>({l:r.l,R:r.R,CMV:r.CMV,OP:r.OP,FIN:r.FIN,CX:r.CX,AR:r.AR,EST:r.EST,FOR:r.FOR,IR:r.IR,OB:r.OB,ECP:r.ECP})),fx:Object.fromEntries(FXL.map(([k])=>[k,FX[k]]))}),pack=pack0;
 let SY="",busy=0;const stat=t=>{const s=$("sy");if(s)s.textContent=t||(SY==="ok"?"Dados sincronizados. O cliente selecionado vê estes números em qualquer aparelho.":"Não consegui sincronizar com o servidor. As alterações ainda não foram salvas para o cliente. Confira a conexão e o Redis no Vercel.")};
 async function push(){if(!me||me.r!=="adm"||!CU)return;busy=1;stat("Enviando…");try{const r=await fetch("/api/dados?c="+encodeURIComponent(CU),{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+me.t},body:JSON.stringify(pack())});if(r.status===401){$("lo").click();$("lm").textContent="Sessão expirada. Entre novamente.";return}if(!r.ok)throw 0;SY="ok"}catch(e){SY="off"}finally{busy=0}stat()}
 async function pull(){if(busy||!me||!CU)return;const c=CU;try{const r=await fetch("/api/dados?c="+encodeURIComponent(c),{cache:"no-store",headers:{Authorization:"Bearer "+me.t}});
 if(r.status===401){const m=me.r==="emp"?"Seu acesso foi encerrado ou a sessão expirou. Entre novamente.":"Sessão expirada. Entre novamente.";$("lo").click();$("lm").textContent=m;return}
 if(!r.ok)throw 0;const j=await r.json();if(c!==CU)return;SY="ok";const d=j.d;
-if(d&&valid(d.meses)){if(SEM||JSON.stringify(pack0())!==JSON.stringify({meses:d.meses,fx:d.fx})){const end=I>=D.length-1||SEM;D=d.meses;Object.assign(FX,d.fx||{});SEM=0;if(end||I>=D.length)I=D.length-1;refresh();if(!$("dirty").textContent)loadW()}}
+if(d&&valid(d.meses)){const mm=d.meses.some(r=>r.ECP==null)?leg(d.meses,d.fx):d.meses,fx2=Object.fromEntries(FXL.map(([k])=>[k,(d.fx||{})[k]]));if(SEM||JSON.stringify(pack0())!==JSON.stringify({meses:mm,fx:fx2})){const end=I>=D.length-1||SEM;D=mm;Object.assign(FX,fx2);SEM=0;if(end||I>=D.length)I=D.length-1;refresh();if(!$("dirty").textContent)loadW()}}
 else if(SEM>1){SEM=1;banner()}}catch(e){SY="off";if(SEM===2){SEM=3;banner()}}stat()}
 let W=[],CE=[],HL={};const fm=v=>isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:2}):"",gp3=t=>{const[a,b]=t.replace(/[^\d,]/g,"").split(",");const i=a.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");return b!=null?i+","+b.slice(0,2):i};const MN=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 const dirty=v=>{$("dirty").textContent=v?"● alterações não salvas":""};
 const nextL=l=>{const m=/^([A-Za-zç]{3})\/(\d{2})$/.exec(l||""),i=m?MN.indexOf(m[1]):-1;return i<0?"Mês "+(W.length+1):MN[(i+1)%12]+"/"+String((+m[2]+(i===11?1:0))%100).padStart(2,"0")};
 function loadW(){W=D.map(r=>({...r}));HL={};drawEd();dirty(0)}
-function calcs(){const e=calc(W);W.forEach((r,i)=>{const x=e[i],[a,b,c]=CE[i],w=chk(W,i),f=v=>isFinite(v)?Math.round(v).toLocaleString("pt-BR"):"—";a.textContent=f(x.LL);a.className="c "+(x.LL>=0?"up":"dn");b.textContent=f(x.ECP);c.textContent=w.length?"!":"";c.title=w.join("; ")})}
+function calcs(){const e=calc(W);W.forEach((r,i)=>{const x=e[i],[a,b,c]=CE[i],w=chk(W,i),f=v=>isFinite(v)?Math.round(v).toLocaleString("pt-BR"):"—";a.textContent=f(x.LL);a.className="c "+(x.LL>=0?"up":"dn");b.textContent=f(x.PL);c.textContent=w.length?"!":"";c.title=w.join("; ")})}
 function drawEd(){const b=$("eb");b.textContent="";CE=[];W.forEach((r,i)=>{const tr=el("tr"),t0=el("td"),li=document.createElement("input");li.className="l";li.type="text";li.maxLength=12;li.value=r.l;li.setAttribute("aria-label","Nome do mês");li.oninput=()=>{r.l=li.value;dirty(1)};t0.append(li);tr.append(t0);
 F.forEach(([k,n])=>{const x=document.createElement("input");x.type="text";x.inputMode="decimal";x.autocomplete="off";x.value=fm(r[k]);if(HL[r.l+"|"+k])x.className="hl";x.setAttribute("aria-label",n+" de "+r.l);x.onfocus=()=>x.select();x.oninput=()=>{const e=x.value.length-(x.selectionStart||0);x.value=gp3(x.value);const q=Math.max(0,x.value.length-e);try{x.setSelectionRange(q,q)}catch(_){}r[k]=pn(x.value);dirty(1);calcs()};const td=el("td");td.append(x);tr.append(td)});
 const a=el("td","c"),c=el("td","c"),act=el("td"),wn=el("span"),del=el("button","s","Excluir");del.type="button";del.setAttribute("aria-label","Excluir "+r.l);wn.style.marginRight="6px";
@@ -348,8 +359,8 @@ const MM={jan:0,fev:1,mar:2,abr:3,mai:4,jun:5,jul:6,ago:7,set:8,out:9,nov:10,dez
 MNM="jan(?:eiro)?|fev(?:ereiro)?|mar(?:co)?|abr(?:il)?|mai(?:o)?|jun(?:ho)?|jul(?:ho)?|ago(?:sto)?|set(?:embro)?|out(?:ubro)?|nov(?:embro)?|dez(?:embro)?",
 MY=new RegExp("\\b("+MNM+")\\.?(?:\\s*[\\/-]\\s*(\\d{4}|\\d{2})|\\s+(?:de\\s+)?(20\\d{2}))\\b(?![.,]\\d)"),MO=new RegExp("^\\W*("+MNM+")\\W*$"),MF=/\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b/,
 NR=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),
-CAT=[["LL",/lucro|resultado|margem|ebitda/],["CMV",/\bcmv\b|custo (d[aoe]s? )?(mercadoria|produto|venda)|mercadorias? vendidas?/],["FIN",/financeir|juros|tarifa|encargo|\biof\b|emprestimo/],["AR",/a receber|duplicata|clientes/],["FOR",/fornecedor/],["EST",/estoque/],["OP",/despesa|gasto|custo|aluguel|salario|folha|energia|\bluz\b|agua|internet|telefone|marketing|propaganda|frete|comiss|manutenc|combustiv|contab|seguro|limpeza|labore|inss|fgts|embalagem|sistema|software|transporte/],["R",/receita|faturamento|venda|faturou|vendeu/],["CX",/caixa|banco|disponib|saldo/]],
-CNM={R:"Receita",CMV:"CMV",OP:"Despesas operacionais",FIN:"Despesas financeiras",CX:"Caixa",AR:"A receber",EST:"Estoques",FOR:"Fornecedores"},
+CAT=[["LL",/lucro|resultado|margem|ebitda/],["CMV",/\bcmv\b|custo (d[aoe]s? )?(mercadoria|produto|venda)|mercadorias? vendidas?/],["IR",/irpj|csll|imposto de renda|impostos? (sobre )?(o )?(lucro|renda)/],["OB",/obrigac|(impostos?|tributos?|encargos?|salarios?|fgts|inss) a (pagar|recolher)|provisao/],["FIN",/financeir|juros|tarifa|\biof\b/],["ECP",/emprestimo|financiamento|capital de giro/],["AR",/a receber|duplicata|clientes/],["FOR",/fornecedor/],["EST",/estoque/],["OP",/despesa|gasto|custo|aluguel|salario|folha|energia|\bluz\b|agua|internet|telefone|marketing|propaganda|frete|comiss|manutenc|combustiv|contab|seguro|limpeza|labore|inss|fgts|embalagem|sistema|software|transporte/],["R",/receita|faturamento|venda|faturou|vendeu/],["CX",/caixa|banco|disponib|saldo/]],
+CNM={R:"Receita",CMV:"CMV",OP:"Despesas operacionais",FIN:"Despesas financeiras",IR:"IRPJ e CSLL",OB:"Obrigações fiscais e trabalhistas",ECP:"Empréstimos de curto prazo",CX:"Caixa",AR:"A receber",EST:"Estoques",FOR:"Fornecedores"},
 PRE=/([a-z][a-z .\/()_-]{1,40}?)\s*(?:[:=]|\bde\b|\bfoi\b|\bem\b|-)?\s*(?:r\$\s*)?(\d[\d.,]*)(?![\d.,]*\s*%)\s*(mil\b|k\b|milhao|milhoes|mi\b|mm\b)?/g;
 const pn=t=>{t=t.replace(/[.,]+$/,"");return parseFloat(t.includes(",")&&t.includes(".")?t.replace(/\./g,"").replace(",","."):t.includes(",")?t.replace(",","."):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,""):t)};
 const lk=l=>{const m=/^(\w{3})\/(\d{2})$/.exec(l),i=m?MN.findIndex(x=>x.toLowerCase()===m[1].toLowerCase()):-1;return i<0?null:(+m[2])*12+i};
@@ -367,7 +378,7 @@ const us=ks.flatMap(l=>Object.values(mp[l].f).flat()).filter(x=>x[1]==null).map(
 cv=x=>Math.round((x[1]!=null?x[0]*x[1]:re?x[0]/1000:x[0])*100)/100;
 UND={W:W.map(r=>({...r})),HL};HL={};const out=[];
 ks.forEach(l=>{let i=W.findIndex(r=>r.l.toLowerCase()===l.toLowerCase());const nv=i<0,fal=[],o=mp[l],ln=[];
-if(nv){W.push({...(W[W.length-1]||{R:0,CMV:0,OP:0,FIN:0,CX:0,AR:0,EST:0,FOR:0}),l});i=W.length-1}
+if(nv){W.push({...(W[W.length-1]||{R:0,CMV:0,OP:0,FIN:0,CX:0,AR:0,EST:0,FOR:0,IR:0,OB:0,ECP:0}),l});i=W.length-1}
 for(const k in CNM){if(o.f[k]){const v=Math.round(o.f[k].reduce((a,x)=>a+cv(x),0)*100)/100;W[i][k]=v;HL[l+"|"+k]=1;ln.push("• "+CNM[k]+": "+mil(v)+(k==="OP"&&o.op.length>1?" ("+[...new Set(o.op)].join(" + ")+")":""))}else if(nv)fal.push(CNM[k])}
 out.push((nv?"":"")+l+(nv?" (mês novo)":" (atualizei)")+"\n"+ln.join("\n")+(fal.length?"\nAtenção, faltou: "+fal.join(", ")+". Repeti os valores do mês anterior; confira.":""))});
 if(W.every(r=>lk(r.l)!=null))W.sort((a,b)=>lk(a.l)-lk(b.l));
@@ -377,7 +388,7 @@ function drawPc(){const b=$("pb");b.textContent="";(PC.length?PC:[{f:"bot",t:"Co
 function pSend(){const t=$("pi").value.trim();if(!t||needC())return;PC.push({f:"cli",t:t.length>240?t.slice(0,240)+"…":t});PC.push({f:"bot",t:lerTexto(t,$("pu").value)});$("pi").value="";drawPc()}
 $("pe").onclick=pSend;$("pi").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))pSend()});
 $("pz").onclick=()=>{if(!UND){PC.push({f:"bot",t:"Nada para desfazer."});drawPc();return}W=UND.W;HL=UND.HL;UND=null;drawEd();dirty(1);PC.push({f:"bot",t:"Desfeito: a tabela voltou ao que era antes do último envio."});drawPc()};
-$("px").onclick=()=>{$("pi").value="Dezembro/26\nReceita: R$ 4.850.000\nCMV: R$ 3.700.000\nAluguel: 42.000\nSalários: 310.000\nEnergia e água: 28.000\nMarketing: 35.000\nJuros e tarifas: 91.000\nCaixa: 640.000\nA receber: 520.000\nEstoque: 1.250.000\nFornecedores: 930.000";$("pi").focus()};
+$("px").onclick=()=>{$("pi").value="Dezembro/26\nReceita: R$ 4.850.000\nCMV: R$ 3.700.000\nAluguel: 42.000\nSalários: 310.000\nEnergia e água: 28.000\nMarketing: 35.000\nJuros e tarifas: 91.000\nCaixa: 640.000\nA receber: 520.000\nEstoque: 1.250.000\nFornecedores: 930.000\nObrigações fiscais e trabalhistas: 290.000\nIRPJ e CSLL: 97.000\nEmpréstimos de curto prazo: 1.150.000";$("pi").focus()};
 drawPc();
 function fill(){const fx=$("fx");fx.textContent="";FXL.forEach(([k,n])=>{const w=el("div");w.append(el("label","mu",n));const x=document.createElement("input");x.id="x_"+k;x.type="number";x.step="any";x.value=FX[k];w.append(x);fx.append(w)})}
 $("fxs").onclick=()=>{if(needC())return;const o={};for(const[k]of FXL){const v=parseFloat(String($("x_"+k).value).replace(",","."));if(isNaN(v)){ms("Confira as premissas.");return}o[k]=v}const old={...FX};Object.assign(FX,o);const w=chk(D,D.length-1);if(w.length&&!confirm("Atenção: "+w.join("; ")+".\n\nSalvar mesmo assim?")){Object.assign(FX,old);return}SEM=0;save();refresh();ms("Premissas salvas.");push()};
