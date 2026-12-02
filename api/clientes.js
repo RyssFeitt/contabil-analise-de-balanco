@@ -1,5 +1,5 @@
 const crypto = require("crypto");
-const { getClientes, setClientes, scrypt, session, ready } = require("./_lib");
+const { rd, getClientes, setClientes, scrypt, session, ready } = require("./_lib");
 const pub = (l) => l.map(({ n, u, on }) => ({ n, u, on }));
 const okU = (u) => /^[a-z0-9._-]{3,24}$/.test(u);
 const okP = (p) => typeof p === "string" && p.length >= 6 && p.length <= 64;
@@ -25,6 +25,7 @@ module.exports = async (req, res) => {
       if (l.some((x) => x.u === u)) return res.status(409).json({ error: "existe" });
       const salt = crypto.randomBytes(16).toString("hex");
       l.push({ n, u, on: true, s: salt, h: await scrypt(b.p, salt) });
+      await rd(["DEL", "ind:dados:" + u]); // começa sem dados
     } else {
       const c = l.find((x) => x.u === u);
       if (!c) return res.status(404).json({ error: "nao_existe" });
@@ -33,7 +34,7 @@ module.exports = async (req, res) => {
         c.s = crypto.randomBytes(16).toString("hex");
         c.h = await scrypt(b.p, c.s);
       } else if (b.a === "alternar") c.on = !c.on;
-      else if (b.a === "excluir") l.splice(l.indexOf(c), 1);
+      else if (b.a === "excluir") { l.splice(l.indexOf(c), 1); await rd(["DEL", "ind:dados:" + u]); }
       else return res.status(400).json({ error: "invalid" });
     }
     await setClientes(l);

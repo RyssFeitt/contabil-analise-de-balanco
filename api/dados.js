@@ -1,5 +1,5 @@
-const { rd, session, ready } = require("./_lib");
-const KEY = "ind:dados";
+const { rd, session, ready, getClientes } = require("./_lib");
+const KEY = "ind:dados:"; // um registro por cliente: ind:dados:<usuario>
 const M = ["R", "CMV", "OP", "FIN", "CX", "AR", "EST", "FOR"];
 const X = ["dep", "oac", "rlp", "imo", "elp", "pl0"];
 const num = (v) => (typeof v === "number" && isFinite(v) && Math.abs(v) < 1e9 ? v : null);
@@ -11,8 +11,16 @@ module.exports = async (req, res) => {
     const s = await session(req); // contador ou empresário com acesso liberado
     if (!s) return res.status(401).json({ error: "invalid" });
 
+    // empresário só enxerga os próprios dados; o contador escolhe o cliente com ?c=usuario
+    let c;
+    if (s.r === "emp") c = s.u;
+    else {
+      c = String((req.query && req.query.c) || "").toLowerCase().trim();
+      if (!/^[a-z0-9._-]{3,24}$/.test(c)) return res.status(400).json({ error: "cliente" });
+    }
+
     if (req.method === "GET") {
-      const v = await rd(["GET", KEY]);
+      const v = await rd(["GET", KEY + c]);
       let d = null;
       try { d = v ? JSON.parse(v) : null; } catch (e) {}
       return res.status(200).json({ d });
@@ -20,6 +28,7 @@ module.exports = async (req, res) => {
 
     if (req.method === "POST") {
       if (s.r !== "adm") return res.status(403).json({ error: "forbidden" });
+      if (!(await getClientes()).some((x) => x.u === c)) return res.status(404).json({ error: "nao_existe" });
       let b = req.body || {};
       if (typeof b === "string") { try { b = JSON.parse(b); } catch (e) { b = {}; } }
       if (!Array.isArray(b.meses) || b.meses.length < 2 || b.meses.length > 60) return res.status(400).json({ error: "invalid" });
@@ -43,7 +52,7 @@ module.exports = async (req, res) => {
         if (v === null) return res.status(400).json({ error: "invalid" });
         fx[k] = v;
       }
-      await rd(["SET", KEY, JSON.stringify({ meses, fx })]);
+      await rd(["SET", KEY + c, JSON.stringify({ meses, fx })]);
       return res.status(200).json({ ok: true });
     }
     res.status(405).end();
