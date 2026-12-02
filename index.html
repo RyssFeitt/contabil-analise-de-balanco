@@ -36,7 +36,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);font-s
 ul{padding-left:20px}li{margin:4px 0}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.f input{width:100%}
 :root{--gn:#15803D}:root[data-theme=dark]{--gn:#4ADE80}
 .up{color:var(--gn);font-weight:700}.dn{color:var(--rd);font-weight:700}.vd{border-left:6px solid var(--ac)}.vd b{font-size:19px}.vd div{margin-top:4px}
-@media print{#login,nav,.who,.row,#app section#dados{display:none!important}#app section.hide{display:block!important}.bm{max-height:none}}
+@media print{#login,nav,.who,.row,#app section#dados,#app section#acc{display:none!important}#app section.hide{display:block!important}.bm{max-height:none}}
 :root{--bl:#2563EB}:root[data-theme=dark]{--bl:#60A5FA}
 .kpi b.gn{color:var(--gn)}.kpi b.neg{color:var(--rd)}
 .sc{height:14px;border-radius:99px;background:var(--th);overflow:hidden;margin:8px 0}.sc i{display:block;height:100%;border-radius:99px}
@@ -131,6 +131,16 @@ td,.kpi b,.big,.hv{font-variant-numeric:tabular-nums}
 .bb{border-radius:10px}.bb.bot{background:var(--th)}
 #login{background:transparent}.lg{border-radius:14px;padding:32px 28px;border-top:4px solid var(--ac);box-shadow:var(--shh);backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--sf);animation:none}
 .lg h1{font-size:26px;font-weight:700;letter-spacing:-.3px}.lg .sub{font-weight:500}
+/* ===== lançamentos ===== */
+.ed table{min-width:1000px}.ed td{padding:4px 6px}.ed th{white-space:nowrap}
+.ed input{width:100%;min-width:86px;text-align:right;border:1px solid transparent;background:transparent;padding:8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.ed input.l{width:88px;text-align:left;font-weight:700}
+.ed tbody tr:hover input{border-color:var(--bd)}.ed input:focus{background:var(--sf);border-color:var(--ac)}
+.ed td:first-child,.ed th:first-child{position:sticky;left:0;z-index:1;background:var(--sf)}.ed th:first-child{background:var(--th)}
+.ed tbody tr:hover td:first-child{background:var(--th)}
+.ed td:nth-child(2),.ed td:nth-child(6),.ed td:nth-child(10),.ed tr:not(.gh) th:nth-child(2),.ed tr:not(.gh) th:nth-child(6),.ed tr:not(.gh) th:nth-child(10){border-left:1px solid var(--bd)}
+.ed td.c{font-weight:700}.ed td button{padding:6px 10px;font-size:13px}
+.gh th{text-align:center!important;font-size:11px;letter-spacing:.08em;color:var(--ac);background:var(--acs)}.gh th+th{border-left:1px solid var(--bd)}
 </style></head><body><div id="spb"></div>
 <div id="login"><div class="lg"><h1><i class="lgo"></i><span class="gt">Indicador+</span></h1><p class="sub">Painel de indicadores financeiros</p><button class="s thm" type="button">Modo escuro</button>
 <div class="row"><button class="p" id="tc">Sou empresário</button><button class="s" id="ta">Sou contador</button></div>
@@ -156,15 +166,16 @@ td,.kpi b,.big,.hv{font-variant-numeric:tabular-nums}
 <div class="row"><input type="text" id="bi" placeholder="Ex.: como foi outubro? / o que é liquidez seca?" style="flex:1;min-width:200px"><button class="p" id="bs">Perguntar</button></div>
 <div class="row"><button class="g" data-q="Por que o lucro não acompanha as vendas?">Por que o lucro não acompanha?</button><button class="g" data-q="O que fazer?">O que fazer?</button><button class="g" data-q="Quais são os alertas?">Alertas</button><button class="g" data-q="Faça um resumo do mês">Resumo do mês</button><button class="g" id="be">Explicar todos os indicadores</button></div></div></section>
 <section id="dados" class="hide"><div class="box rv"><b>Cliente selecionado: <span id="lcn">—</span></b><div class="mu">Para trocar de cliente, use “Cliente” no topo.</div></div><div class="box"><h3>Cole os números do cliente</h3><div class="bm" id="pb"></div><textarea id="pi" rows="4" placeholder="Cole aqui o texto bruto. Ex.: Dezembro/26 — receita 4.850.000, CMV 3.700.000, aluguel 42 mil, salários 310 mil, juros 91 mil, caixa 640 mil, a receber 520 mil, estoque 1,25 milhão, fornecedores 930 mil" style="width:100%;margin-top:8px;font:inherit;color:var(--tx);background:var(--sf);border:1.5px solid var(--bd);border-radius:12px;padding:10px"></textarea><div class="row"><button class="p" id="pe" type="button">Enviar</button><select id="pu" aria-label="Unidade dos números"><option value="auto">Unidade: automática</option><option value="reais">Valores em reais</option><option value="mil">Valores em R$ mil</option></select><button class="s" id="pz" type="button">Desfazer</button><button class="g" id="px" type="button">Ver exemplo</button></div></div>
-<div class="box"><h3>Lançamentos mensais</h3><div class="mu">R$ mil · nada vale até clicar em Salvar · lucro e empréstimos são calculados sozinhos.</div>
-<div class="tw ed"><table><thead><tr><th>Mês</th><th>Receita</th><th>CMV</th><th>Desp. oper.</th><th>Desp. fin.</th><th>Caixa</th><th>A receber</th><th>Estoques</th><th>Fornec.</th><th>Lucro</th><th>Empr. CP</th><th></th></tr></thead><tbody id="eb"></tbody></table></div>
+<div class="box"><h3>Lançamentos mensais</h3><div class="mu">Valores em R$ mil. Digite só os números: o ponto de milhar aparece sozinho (decimais com vírgula). Nada vale até clicar em Salvar.</div>
+<div class="tw ed"><table><thead><tr class="gh"><th></th><th colspan="4">Resultado do mês</th><th colspan="4">Posição no fim do mês</th><th colspan="2">Calculado</th><th></th></tr><tr><th>Mês</th><th>Receita</th><th>CMV</th><th>Desp. oper.</th><th>Desp. fin.</th><th>Caixa</th><th>A receber</th><th>Estoques</th><th>Fornec.</th><th>Lucro</th><th>Empr. CP</th><th></th></tr></thead><tbody id="eb"></tbody></table></div>
 <div class="row"><button class="g" id="ea" type="button">+ Adicionar mês</button><button class="p" id="es" type="button">Salvar alterações</button><button class="s" id="ex" type="button">Descartar alterações</button><span class="msg" id="dirty"></span></div></div>
 <details class="box"><summary>Premissas fixas do balanço</summary><div class="mu">Valores em R$ mil, iguais em todos os meses.</div><div class="f" id="fx"></div><div class="row"><button class="p" id="fxs" type="button">Salvar premissas</button></div></details>
-<div class="box"><h3>Acessos dos empresários</h3><div class="mu">Só entra como empresário quem tiver usuário e senha criados aqui, um por cliente. Anote a senha ao criar: ela não fica visível depois (use “Nova senha” se o cliente esquecer).</div>
+<div class="row"><button class="s" id="frs" type="button">Restaurar dados de exemplo</button></div><div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
+<section id="acc" class="hide"><div class="box"><h3>Acessos dos empresários</h3><div class="mu">Só entra como empresário quem tiver usuário e senha criados aqui, um por cliente. Anote a senha ao criar: ela não fica visível depois (use “Nova senha” se o cliente esquecer).</div>
 <div class="f"><div><label class="mu" for="an">Nome do cliente</label><input id="an" type="text" maxlength="40"></div><div><label class="mu" for="au">Usuário</label><input id="au" type="text" maxlength="24" autocapitalize="none"></div><div><label class="mu" for="ap">Senha (mín. 6)</label><input id="ap" type="text" maxlength="32" autocomplete="off"></div></div>
 <div class="row"><button class="s" id="ag" type="button">Gerar senha</button><button class="p" id="ac" type="button">Criar acesso</button></div>
 <div class="msg" id="am"></div><div class="tw"><table><thead><tr><th>Cliente</th><th>Usuário</th><th>Situação</th><th></th></tr></thead><tbody id="at"></tbody></table></div></div>
-<div class="row"><button class="s" id="frs" type="button">Restaurar dados de exemplo</button></div><div class="msg" id="fm"></div><div class="msg" id="sy"></div></section>
+</section>
 <div class="msg">Valores em R$ mil.</div>
 </main></div>
 <script>
@@ -302,11 +313,11 @@ if(p.length<6){am("A senha precisa ter pelo menos 6 caracteres.");return}
 if(await api({a:"criar",n,u,p})){$("an").value=$("au").value=$("ap").value="";am("Acesso criado. Usuário: "+u+" · Senha: "+p+" · entregue ao cliente e anote agora, ela não aparece de novo.")}};
 /* cliente selecionado (contador): cada cliente tem os seus próprios dados */
 const needC=()=>{if(CU)return 0;ms("Crie e selecione um cliente primeiro.");return 1};
-function banner(){const b=$("sem"),emp=me&&me.r==="emp",tx=SEM===2?"Carregando os dados…":SEM===3?"Não foi possível carregar os dados. Verifique a conexão; uma nova tentativa será feita em instantes.":emp?"Seu contador ainda não lançou os dados da sua empresa. Assim que forem lançados, eles aparecerão aqui.":!CU?"Nenhum cliente cadastrado. Crie o primeiro acesso na aba Lançar mês, na caixa “Acessos dos empresários”.":"Este cliente ainda não possui dados lançados. Os números exibidos são apenas um exemplo. Acesse Lançar mês, informe os valores reais e salve.";
+function banner(){const b=$("sem"),emp=me&&me.r==="emp",tx=SEM===2?"Carregando os dados…":SEM===3?"Não foi possível carregar os dados. Verifique a conexão; uma nova tentativa será feita em instantes.":emp?"Seu contador ainda não lançou os dados da sua empresa. Assim que forem lançados, eles aparecerão aqui.":!CU?"Nenhum cliente cadastrado. Crie o primeiro acesso na aba Acessos.":"Este cliente ainda não possui dados lançados. Os números exibidos são apenas um exemplo. Acesse Lançar mês, informe os valores reais e salve.";
 b.textContent=tx;b.classList.toggle("hide",!SEM);document.body.classList.toggle("vazio",!!(SEM&&emp));$("sub").textContent="Painel de indicadores financeiros"+(CN?" · "+CN:"");$("lcn").textContent=CN||"—"}
 function openClient(u){const a=CL.find(x=>x.u===u);CU=a?a.u:"";CN=a?a.n:"";try{if(CU)localStorage.setItem("indicadorPlus.sel",CU)}catch(e){}D=gen();Object.assign(FX,FX0);I=D.length-1;CH=[];PC=[];drawPc();SEM=CU?2:1;fill();refresh();loadW();pull()}
 function syncCs(){if(!me||me.r!=="adm")return;const c=$("cs");c.textContent="";CL.forEach(a=>c.add(new Option(a.n+(a.on?"":" (bloqueado)"),a.u)));if(!CL.length)c.add(new Option("Nenhum cliente",""));c.disabled=!CL.length;
-if(!CL.some(a=>a.u===CU)){let u="";try{u=localStorage.getItem("indicadorPlus.sel")||""}catch(e){}if(!CL.some(a=>a.u===u))u=CL.length?CL[0].u:"";openClient(u);c.value=u;if(!u)show("dados")}else{c.value=CU;CN=CL.find(a=>a.u===CU).n;banner()}}
+if(!CL.some(a=>a.u===CU)){let u="";try{u=localStorage.getItem("indicadorPlus.sel")||""}catch(e){}if(!CL.some(a=>a.u===u))u=CL.length?CL[0].u:"";openClient(u);c.value=u;if(!u)show("acc")}else{c.value=CU;CN=CL.find(a=>a.u===CU).n;banner()}}
 $("cs").onchange=()=>{if($("dirty").textContent&&!confirm("Há alterações não salvas deste cliente. Trocar mesmo assim?")){$("cs").value=CU;return}openClient($("cs").value)};
 /* lançamento, importação e sincronização (contador) */
 const F=[["R","Receita líquida do mês"],["CMV","Custo das mercadorias vendidas"],["OP","Despesas operacionais"],["FIN","Despesas financeiras"],["CX","Caixa e bancos"],["AR","Contas a receber"],["EST","Estoques"],["FOR","Fornecedores"]],FXL=[["dep","Depreciação mensal"],["oac","Outros ativos circulantes"],["rlp","Realizável a longo prazo"],["imo","Imobilizado"],["elp","Empréstimos de longo prazo"],["pl0","Patrimônio líquido inicial (antes do 1º mês)"]];
@@ -318,13 +329,13 @@ if(r.status===401){const m=me.r==="emp"?"Seu acesso foi encerrado ou a sessão e
 if(!r.ok)throw 0;const j=await r.json();if(c!==CU)return;SY="ok";const d=j.d;
 if(d&&valid(d.meses)){if(SEM||JSON.stringify(pack0())!==JSON.stringify({meses:d.meses,fx:d.fx})){const end=I>=D.length-1||SEM;D=d.meses;Object.assign(FX,d.fx||{});SEM=0;if(end||I>=D.length)I=D.length-1;refresh();if(!$("dirty").textContent)loadW()}}
 else if(SEM>1){SEM=1;banner()}}catch(e){SY="off";if(SEM===2){SEM=3;banner()}}stat()}
-let W=[],CE=[],HL={};const MN=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+let W=[],CE=[],HL={};const fm=v=>isFinite(v)?v.toLocaleString("pt-BR",{maximumFractionDigits:2}):"",gp3=t=>{const[a,b]=t.replace(/[^\d,]/g,"").split(",");const i=a.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,".");return b!=null?i+","+b.slice(0,2):i};const MN=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
 const dirty=v=>{$("dirty").textContent=v?"● alterações não salvas":""};
 const nextL=l=>{const m=/^([A-Za-zç]{3})\/(\d{2})$/.exec(l||""),i=m?MN.indexOf(m[1]):-1;return i<0?"Mês "+(W.length+1):MN[(i+1)%12]+"/"+String((+m[2]+(i===11?1:0))%100).padStart(2,"0")};
 function loadW(){W=D.map(r=>({...r}));HL={};drawEd();dirty(0)}
 function calcs(){const e=calc(W);W.forEach((r,i)=>{const x=e[i],[a,b,c]=CE[i],w=chk(W,i),f=v=>isFinite(v)?Math.round(v).toLocaleString("pt-BR"):"—";a.textContent=f(x.LL);a.className="c "+(x.LL>=0?"up":"dn");b.textContent=f(x.ECP);c.textContent=w.length?"!":"";c.title=w.join("; ")})}
 function drawEd(){const b=$("eb");b.textContent="";CE=[];W.forEach((r,i)=>{const tr=el("tr"),t0=el("td"),li=document.createElement("input");li.className="l";li.type="text";li.maxLength=12;li.value=r.l;li.setAttribute("aria-label","Nome do mês");li.oninput=()=>{r.l=li.value;dirty(1)};t0.append(li);tr.append(t0);
-F.forEach(([k,n])=>{const x=document.createElement("input");x.type="number";x.min="0";x.step="any";x.value=r[k];if(HL[r.l+"|"+k])x.className="hl";x.setAttribute("aria-label",n+" de "+r.l);x.oninput=()=>{r[k]=parseFloat(x.value);dirty(1);calcs()};const td=el("td");td.append(x);tr.append(td)});
+F.forEach(([k,n])=>{const x=document.createElement("input");x.type="text";x.inputMode="decimal";x.autocomplete="off";x.value=fm(r[k]);if(HL[r.l+"|"+k])x.className="hl";x.setAttribute("aria-label",n+" de "+r.l);x.onfocus=()=>x.select();x.oninput=()=>{const e=x.value.length-(x.selectionStart||0);x.value=gp3(x.value);const q=Math.max(0,x.value.length-e);try{x.setSelectionRange(q,q)}catch(_){}r[k]=pn(x.value);dirty(1);calcs()};const td=el("td");td.append(x);tr.append(td)});
 const a=el("td","c"),c=el("td","c"),act=el("td"),wn=el("span"),del=el("button","s","Excluir");del.type="button";del.setAttribute("aria-label","Excluir "+r.l);wn.style.marginRight="6px";
 del.onclick=()=>{if(W.length<=2){ms("Mantenha pelo menos 2 meses para poder comparar.");return}W.splice(i,1);dirty(1);drawEd();ms("")};act.append(wn,del);tr.append(a,c,act);CE[i]=[a,c,wn];b.append(tr)});calcs()}
 $("ea").onclick=()=>{const l=W[W.length-1];W.push({...l,l:nextL(l.l)});dirty(1);drawEd();ms("Mês adicionado com os valores do anterior. Ajuste os números e salve.")};
@@ -374,7 +385,7 @@ $("frs").onclick=()=>{if(needC())return;if(!confirm("Voltar aos dados de exemplo
 function refresh(){E=calc(D);if(I>=D.length)I=D.length-1;const m=$("mes");m.textContent="";D.forEach((r,i)=>m.add(new Option(r.l,i)));m.value=I;document.querySelectorAll(".b0").forEach(s=>s.textContent=D[0].l);drawVisao();drawDemo();drawInd();drawChat();banner()}
 $("mes").onchange=e=>{I=+e.target.value;refresh()};
 /* navegação, tema e login */
-const ALL=[["visao","Visão geral"],["demo","Balanço e DRE"],["ind","Indicadores"],["ia","Agente de IA"],["dados","Lançar mês"]],ROLE={emp:["visao","demo","ind","ia"],adm:["visao","demo","ind","ia","dados"]};
+const ALL=[["visao","Visão geral"],["demo","Balanço e DRE"],["ind","Indicadores"],["ia","Agente de IA"],["dados","Lançar mês"],["acc","Acessos"]],ROLE={emp:["visao","demo","ind","ia"],adm:["visao","demo","ind","ia","dados","acc"]};
 function show(id){if(!me||!ROLE[me.r].includes(id))id="visao";ALL.forEach(([k])=>$(k).classList.toggle("hide",k!==id));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.id===id))}
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("indicadorPlus.theme",t)}catch(e){}document.querySelectorAll(".thm").forEach(b=>b.textContent=t==="dark"?"Modo claro":"Modo escuro")}
 document.querySelectorAll(".thm").forEach(b=>b.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));setTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
